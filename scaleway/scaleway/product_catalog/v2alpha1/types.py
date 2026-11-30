@@ -44,6 +44,7 @@ class ListPublicCatalogProductsRequestProductType(str, Enum, metaclass=StrEnumMe
     FILE_STORAGE = "file_storage"
     SERVERLESS_SQL_DATABASE = "serverless_sql_database"
     COCKPIT = "cockpit"
+    SUPPORT_PLAN = "support_plan"
 
     def __str__(self) -> str:
         return str(self.value)
@@ -967,6 +968,11 @@ class PublicCatalogProductPropertiesServerlessSqlDatabase:
 
 
 @dataclass
+class PublicCatalogProductPropertiesSupportPlan:
+    pass
+
+
+@dataclass
 class PublicCatalogProductEnvironmentalImpactEstimation:
     kg_co2_equivalent: Optional[float] = None
     m3_water_usage: Optional[float] = None
@@ -1061,6 +1067,8 @@ class PublicCatalogProductProperties:
     file_storage: Optional[PublicCatalogProductPropertiesFileStorage] = None
 
     cockpit: Optional[PublicCatalogProductPropertiesCockpit] = None
+
+    support_plan: Optional[PublicCatalogProductPropertiesSupportPlan] = None
 
 
 @dataclass
