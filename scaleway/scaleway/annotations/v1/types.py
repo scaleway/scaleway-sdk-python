@@ -253,59 +253,6 @@ class CreateValueRequest:
 
 
 @dataclass
-class DeleteAllBindingsMatchingSRNRequest:
-    target_srn: str
-    """
-    SRN of the resource for which all bindings should be deleted.
-    """
-
-    organization_id: Optional[str] = None
-    """
-    ID of the organization.
-    """
-
-
-@dataclass
-class DeleteAllBindingsMatchingSRNResponse:
-    total_deleted: int
-    """
-    Total number of bindings deleted.
-    """
-
-
-@dataclass
-class DeleteAllBindingsMatchingValueRequest:
-    value_id: str
-    """
-    ID of the value for which all bindings should be deleted.
-    """
-
-
-@dataclass
-class DeleteAllBindingsMatchingValueResponse:
-    total_deleted: int
-    """
-    Total number of bindings deleted.
-    """
-
-
-@dataclass
-class DeleteAllValuesMatchingKeyRequest:
-    key_id: str
-    """
-    ID of the key for which to delete all values.
-    """
-
-
-@dataclass
-class DeleteAllValuesMatchingKeyResponse:
-    total_deleted: int
-    """
-    Total number of values deleted.
-    """
-
-
-@dataclass
 class DeleteBindingRequest:
     binding_id: str
     """
