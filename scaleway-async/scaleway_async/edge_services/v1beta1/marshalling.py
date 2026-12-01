@@ -19,6 +19,7 @@ from .types import (
     PurgeRequestStatus,
     RuleHttpMatchMethodFilter,
     RuleHttpMatchPathFilterPathFilterType,
+    ScalewayLbBackendConfigHealthCheckMode,
     StageStatus,
     WafStageMode,
     ScalewayLb,
@@ -173,6 +174,14 @@ def unmarshal_ScalewayLbBackendConfig(data: Any) -> ScalewayLbBackendConfig:
         )
     else:
         args["lbs"] = []
+
+    field = data.get("health_check_mode", None)
+    if field is not None:
+        args["health_check_mode"] = field
+    else:
+        args["health_check_mode"] = (
+            ScalewayLbBackendConfigHealthCheckMode.UNKNOWN_HEALTHCHECK
+        )
 
     return ScalewayLbBackendConfig(**args)
 
@@ -2098,6 +2107,9 @@ def marshal_ScalewayLbBackendConfig(
 
     if request.lbs is not None:
         output["lbs"] = [marshal_ScalewayLb(item, defaults) for item in request.lbs]
+
+    if request.health_check_mode is not None:
+        output["health_check_mode"] = request.health_check_mode
 
     return output
 
