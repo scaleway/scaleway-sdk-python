@@ -88,6 +88,7 @@ from .types import PublicCatalogProductPropertiesServerlessContainers
 from .types import PublicCatalogProductPropertiesServerlessFunctions
 from .types import PublicCatalogProductPropertiesServerlessJobs
 from .types import PublicCatalogProductPropertiesServerlessSqlDatabase
+from .types import PublicCatalogProductPropertiesSupportPlan
 from .types import PublicCatalogProductEnvironmentalImpactEstimation
 from .types import PublicCatalogProductLocality
 from .types import PublicCatalogProductPrice
@@ -179,6 +180,7 @@ __all__ = [
     "PublicCatalogProductPropertiesServerlessFunctions",
     "PublicCatalogProductPropertiesServerlessJobs",
     "PublicCatalogProductPropertiesServerlessSqlDatabase",
+    "PublicCatalogProductPropertiesSupportPlan",
     "PublicCatalogProductEnvironmentalImpactEstimation",
     "PublicCatalogProductLocality",
     "PublicCatalogProductPrice",
