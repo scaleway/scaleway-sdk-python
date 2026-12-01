@@ -1830,7 +1830,7 @@ class DeleteLbRequest:
 
     release_ip: bool
     """
-    Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers.
+    Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers. This flag only works for Flexible IPs; IPAM IPs are only detached regardless.
     """
 
     region: Optional[ScwRegion] = None
@@ -3562,7 +3562,7 @@ class ZonedApiDeleteLbRequest:
 
     release_ip: bool
     """
-    Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers.
+    Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers. This flag only works for Flexible IPs; IPAM IPs are only detached regardless.
     """
 
     zone: Optional[ScwZone] = None

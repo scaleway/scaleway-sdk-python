@@ -66,6 +66,7 @@ from .types import TemplateSummary
 from .types import VolumeType
 from .types import Volume
 from .types import ServerFilesystem
+from .types import ServerMaintenanceInfo
 from .types import ServerPrivateNetworkInterface
 from .types import ServerPublicNetworkInterface
 from .types import ServerRDPPassword
@@ -244,6 +245,7 @@ __all__ = [
     "VolumeType",
     "Volume",
     "ServerFilesystem",
+    "ServerMaintenanceInfo",
     "ServerPrivateNetworkInterface",
     "ServerPublicNetworkInterface",
     "ServerRDPPassword",

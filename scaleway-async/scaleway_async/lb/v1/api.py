@@ -523,7 +523,7 @@ class LbV1ZonedAPI(API):
         Delete a Load Balancer.
         Delete an existing Load Balancer, specified by its Load Balancer ID. Deleting a Load Balancer is permanent, and cannot be undone. The Load Balancer's flexible IP address can either be deleted with the Load Balancer, or kept in your account for future use.
         :param lb_id: ID of the Load Balancer to delete.
-        :param release_ip: Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers.
+        :param release_ip: Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers. This flag only works for Flexible IPs; IPAM IPs are only detached regardless.
         :param zone: Zone to target. If none is passed will use default zone from the config.
         :param migrate_flexip_to_ipam: If true and one or several ips of the LB are legacy flexible IP, they will be migrated to IPAM, free to use in other Scaleway products.
 
@@ -3656,7 +3656,7 @@ class LbV1API(API):
         """
         Delete a load balancer.
         :param lb_id: ID of the Load Balancer to delete.
-        :param release_ip: Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers.
+        :param release_ip: Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers. This flag only works for Flexible IPs; IPAM IPs are only detached regardless.
         :param region: Region to target. If none is passed will use default region from the config.
         :param migrate_flexip_to_ipam: If true and one or several ips of the LB are legacy flexible IP, they will be migrated to IPAM, free to use in other Scaleway products.
 

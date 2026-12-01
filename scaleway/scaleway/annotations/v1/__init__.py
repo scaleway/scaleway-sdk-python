@@ -10,12 +10,6 @@ from .types import Value
 from .types import CreateBindingRequest
 from .types import CreateKeyRequest
 from .types import CreateValueRequest
-from .types import DeleteAllBindingsMatchingSRNRequest
-from .types import DeleteAllBindingsMatchingSRNResponse
-from .types import DeleteAllBindingsMatchingValueRequest
-from .types import DeleteAllBindingsMatchingValueResponse
-from .types import DeleteAllValuesMatchingKeyRequest
-from .types import DeleteAllValuesMatchingKeyResponse
 from .types import DeleteBindingRequest
 from .types import DeleteKeyRequest
 from .types import DeleteValueRequest
@@ -44,12 +38,6 @@ __all__ = [
     "CreateBindingRequest",
     "CreateKeyRequest",
     "CreateValueRequest",
-    "DeleteAllBindingsMatchingSRNRequest",
-    "DeleteAllBindingsMatchingSRNResponse",
-    "DeleteAllBindingsMatchingValueRequest",
-    "DeleteAllBindingsMatchingValueResponse",
-    "DeleteAllValuesMatchingKeyRequest",
-    "DeleteAllValuesMatchingKeyResponse",
     "DeleteBindingRequest",
     "DeleteKeyRequest",
     "DeleteValueRequest",

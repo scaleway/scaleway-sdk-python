@@ -63,6 +63,7 @@ from .types import (
     ResourceCounts,
     ServerIP,
     ServerFilesystem,
+    ServerMaintenanceInfo,
     ServerPrivateNetworkInterface,
     ServerPublicNetworkInterface,
     ServerRDPPassword,
@@ -2121,6 +2122,31 @@ def unmarshal_ServerFilesystem(data: Any) -> ServerFilesystem:
     return ServerFilesystem(**args)
 
 
+def unmarshal_ServerMaintenanceInfo(data: Any) -> ServerMaintenanceInfo:
+    if not isinstance(data, dict):
+        raise TypeError(
+            "Unmarshalling the type 'ServerMaintenanceInfo' failed as data isn't a dictionary."
+        )
+
+    args: dict[str, Any] = {}
+
+    field = data.get("description", None)
+    if field is not None:
+        args["description"] = field
+    else:
+        args["description"] = None
+
+    field = data.get("planned_start_at", None)
+    if field is not None:
+        args["planned_start_at"] = (
+            parser.isoparse(field) if isinstance(field, str) else field
+        )
+    else:
+        args["planned_start_at"] = None
+
+    return ServerMaintenanceInfo(**args)
+
+
 def unmarshal_ServerPrivateNetworkInterface(data: Any) -> ServerPrivateNetworkInterface:
     if not isinstance(data, dict):
         raise TypeError(
@@ -2429,6 +2455,12 @@ def unmarshal_Server(data: Any) -> Server:
         args["runtime_info"] = unmarshal_ServerRuntimeInfo(field)
     else:
         args["runtime_info"] = None
+
+    field = data.get("maintenance_info", None)
+    if field is not None:
+        args["maintenance_info"] = unmarshal_ServerMaintenanceInfo(field)
+    else:
+        args["maintenance_info"] = None
 
     return Server(**args)
 
