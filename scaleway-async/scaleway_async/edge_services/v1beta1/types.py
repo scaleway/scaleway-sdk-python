@@ -561,7 +561,7 @@ class DNSStage:
 
     wildcard_domain: bool
     """
-    Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work).
+    Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above.
     """
 
     full_private: bool
@@ -1080,7 +1080,7 @@ class CreateDNSStageRequest:
 
     wildcard_domain: Optional[bool] = False
     """
-    Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work).
+    Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above.
     """
 
     full_private: Optional[bool] = False
@@ -2085,7 +2085,7 @@ class UpdateDNSStageRequest:
 
     wildcard_domain: Optional[bool] = False
     """
-    Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work).
+    Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above.
     """
 
     full_private: Optional[bool] = False

@@ -27,6 +27,15 @@ class GatewayNetworkStatus(str, Enum, metaclass=StrEnumMeta):
         return str(self.value)
 
 
+class GatewayRoutingType(str, Enum, metaclass=StrEnumMeta):
+    UNKNOWN_ROUTING_TYPE = "unknown_routing_type"
+    LOCAL = "local"
+    VPC = "vpc"
+
+    def __str__(self) -> str:
+        return str(self.value)
+
+
 class GatewayStatus(str, Enum, metaclass=StrEnumMeta):
     UNKNOWN_STATUS = "unknown_status"
     STOPPED = "stopped"
@@ -314,6 +323,11 @@ class Gateway:
     Ranges of IP addresses allowed to connect to the gateway's SSH bastion.
     """
 
+    routing_type: GatewayRoutingType
+    """
+    Routing method from resources in the VPC to the gateway.
+    """
+
     zone: ScwZone
     """
     Zone of the gateway.
@@ -525,6 +539,11 @@ class CreateGatewayRequest:
     bastion_port: Optional[int] = 0
     """
     Port of the SSH bastion.
+    """
+
+    routing_type: Optional[GatewayRoutingType] = GatewayRoutingType.UNKNOWN_ROUTING_TYPE
+    """
+    Routing method from resources in the VPC to the gateway.
     """
 
 
