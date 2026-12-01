@@ -1393,6 +1393,12 @@ class ServerFilesystem:
 
 
 @dataclass
+class ServerMaintenanceInfo:
+    description: str
+    planned_start_at: Optional[datetime] = None
+
+
+@dataclass
 class ServerPrivateNetworkInterface:
     id: str
     private_network_id: str
@@ -3213,6 +3219,11 @@ class Server:
     runtime_info: Optional[ServerRuntimeInfo] = None
     """
     Runtime information of this server, only available only when it is running.
+    """
+
+    maintenance_info: Optional[ServerMaintenanceInfo] = None
+    """
+    Maintenance information of this server, only available when there is a planned maintenance on this server.
     """
 
 
