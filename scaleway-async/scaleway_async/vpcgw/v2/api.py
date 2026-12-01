@@ -16,6 +16,7 @@ from scaleway_core.utils import (
 )
 from .types import (
     GatewayNetworkStatus,
+    GatewayRoutingType,
     GatewayStatus,
     ListGatewayNetworksRequestOrderBy,
     ListGatewaysRequestOrderBy,
@@ -288,6 +289,7 @@ class VpcgwV2API(API):
         tags: Optional[list[str]] = None,
         ip_id: Optional[str] = None,
         bastion_port: Optional[int] = None,
+        routing_type: Optional[GatewayRoutingType] = None,
     ) -> Gateway:
         """
         Create a Public Gateway.
@@ -301,6 +303,7 @@ class VpcgwV2API(API):
         :param tags: Tags for the gateway.
         :param ip_id: Existing IP address to attach to the gateway.
         :param bastion_port: Port of the SSH bastion.
+        :param routing_type: Routing method from resources in the VPC to the gateway.
         :return: :class:`Gateway <Gateway>`
 
         Usage:
@@ -329,6 +332,7 @@ class VpcgwV2API(API):
                     tags=tags,
                     ip_id=ip_id,
                     bastion_port=bastion_port,
+                    routing_type=routing_type,
                 ),
                 self.client,
             ),
