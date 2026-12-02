@@ -631,10 +631,34 @@ class Plan:
 
 @dataclass
 class Product:
+    """
+    Scaleway product that sends metrics and/or logs to Cockpit.
+    """
+
     name: str
+    """
+    Name of the product.
+    """
+
     display_name: str
+    """
+    Display name of the product.
+    """
+
     family_name: str
+    """
+    Name of the family the product belongs to.
+    """
+
     resource_types: list[str]
+    """
+    List of resource types of the product in Mimir/Loki.
+    """
+
+    available_metrics: list[str]
+    """
+    List of available_metrics for this product.
+    """
 
 
 @dataclass
@@ -1222,8 +1246,19 @@ class ListPlansResponse:
 
 @dataclass
 class ListProductsResponse:
+    """
+    Response returned when listing Scaleway products.
+    """
+
     products_list: list[Product]
+    """
+    List of Scaleway products that send metrics and/or logs to Cockpit.
+    """
+
     total_count: int
+    """
+    Total count of products matching the request.
+    """
 
 
 @dataclass
