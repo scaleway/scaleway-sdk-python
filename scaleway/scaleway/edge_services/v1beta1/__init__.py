@@ -24,6 +24,7 @@ from .content import PURGE_REQUEST_TRANSIENT_STATUSES
 from .types import RuleHttpMatchHostFilterHostFilterType
 from .types import RuleHttpMatchMethodFilter
 from .types import RuleHttpMatchPathFilterPathFilterType
+from .types import ScalewayLbBackendConfigHealthCheckMode
 from .types import SearchBackendStagesRequestOrderBy
 from .types import SearchRouteRulesRequestOrderBy
 from .types import SearchWafStagesRequestOrderBy
@@ -172,6 +173,7 @@ __all__ = [
     "RuleHttpMatchHostFilterHostFilterType",
     "RuleHttpMatchMethodFilter",
     "RuleHttpMatchPathFilterPathFilterType",
+    "ScalewayLbBackendConfigHealthCheckMode",
     "SearchBackendStagesRequestOrderBy",
     "SearchRouteRulesRequestOrderBy",
     "SearchWafStagesRequestOrderBy",

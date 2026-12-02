@@ -254,6 +254,15 @@ class RuleHttpMatchPathFilterPathFilterType(str, Enum, metaclass=StrEnumMeta):
         return str(self.value)
 
 
+class ScalewayLbBackendConfigHealthCheckMode(str, Enum, metaclass=StrEnumMeta):
+    UNKNOWN_HEALTHCHECK = "unknown_healthcheck"
+    TCP = "tcp"
+    HTTP = "http"
+
+    def __str__(self) -> str:
+        return str(self.value)
+
+
 class SearchBackendStagesRequestOrderBy(str, Enum, metaclass=StrEnumMeta):
     CREATED_AT_ASC = "created_at_asc"
     CREATED_AT_DESC = "created_at_desc"
@@ -356,6 +365,11 @@ class ScalewayLbBackendConfig:
     lbs: list[ScalewayLb]
     """
     Load Balancer information.
+    """
+
+    health_check_mode: ScalewayLbBackendConfigHealthCheckMode
+    """
+    Health check mode used to probe the Load Balancer to determine whether it is reachable (`tcp` or `http`). By default (`tcp`), health checks establish a TCP connection to the Load Balancer. In `http` mode, health checks send an HTTP request to the Load Balancer.
     """
 
 
