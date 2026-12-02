@@ -1507,6 +1507,7 @@ class CockpitV1RegionalAPI(API):
         List Scaleway products.
         List all Scaleway products that send metrics and/or logs to Cockpit.
         Note that all of those products send at least metrics, but only a subset send logs to Cockpit.
+        The response also returns the list of metric names available for each product.
         For more information, see https://www.scaleway.com/en/docs/cockpit/reference-content/cockpit-product-integration/.
         :param region: Region to target. If none is passed will use default region from the config.
         :param page: Page number to return from the paginated results.
@@ -1549,6 +1550,7 @@ class CockpitV1RegionalAPI(API):
         List Scaleway products.
         List all Scaleway products that send metrics and/or logs to Cockpit.
         Note that all of those products send at least metrics, but only a subset send logs to Cockpit.
+        The response also returns the list of metric names available for each product.
         For more information, see https://www.scaleway.com/en/docs/cockpit/reference-content/cockpit-product-integration/.
         :param region: Region to target. If none is passed will use default region from the config.
         :param page: Page number to return from the paginated results.
