@@ -410,6 +410,11 @@ class InvoiceLine:
     Organization name of the consumer for this line.
     """
 
+    external_identifier: str
+    """
+    External identifier of the consumer for this line.
+    """
+
     project_id: str
     """
     Project ID of the line.

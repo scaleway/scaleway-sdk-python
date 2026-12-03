@@ -624,6 +624,12 @@ def unmarshal_InvoiceLine(data: Any) -> InvoiceLine:
     else:
         args["organization_name"] = None
 
+    field = data.get("external_identifier", None)
+    if field is not None:
+        args["external_identifier"] = field
+    else:
+        args["external_identifier"] = None
+
     field = data.get("project_id", None)
     if field is not None:
         args["project_id"] = field
