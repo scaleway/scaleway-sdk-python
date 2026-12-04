@@ -649,6 +649,16 @@ class Contact:
     The unique identifier of the contact.
     """
 
+    organization_id: str
+    """
+    The organization ID associated with the contact.
+    """
+
+    project_id: str
+    """
+    The project ID associated with the contact.
+    """
+
     legal_form: ContactLegalForm
     """
     Legal form of the contact (individual, corporate, association, other).
