@@ -403,6 +403,18 @@ def unmarshal_Contact(data: Any) -> Contact:
     else:
         args["id"] = None
 
+    field = data.get("organization_id", None)
+    if field is not None:
+        args["organization_id"] = field
+    else:
+        args["organization_id"] = None
+
+    field = data.get("project_id", None)
+    if field is not None:
+        args["project_id"] = field
+    else:
+        args["project_id"] = None
+
     field = data.get("legal_form", None)
     if field is not None:
         args["legal_form"] = field
@@ -517,12 +529,6 @@ def unmarshal_Contact(data: Any) -> Contact:
     else:
         args["email_status"] = ContactEmailStatus.EMAIL_STATUS_UNKNOWN
 
-    field = data.get("state", None)
-    if field is not None:
-        args["state"] = field
-    else:
-        args["state"] = None
-
     field = data.get("extension_fr", None)
     if field is not None:
         args["extension_fr"] = unmarshal_ContactExtensionFR(field)
@@ -535,11 +541,11 @@ def unmarshal_Contact(data: Any) -> Contact:
     else:
         args["extension_eu"] = None
 
-    field = data.get("extension_nl", None)
+    field = data.get("state", None)
     if field is not None:
-        args["extension_nl"] = unmarshal_ContactExtensionNL(field)
+        args["state"] = field
     else:
-        args["extension_nl"] = None
+        args["state"] = None
 
     field = data.get("status", None)
     if field is not None:
@@ -552,6 +558,12 @@ def unmarshal_Contact(data: Any) -> Contact:
         args["srn"] = field
     else:
         args["srn"] = None
+
+    field = data.get("extension_nl", None)
+    if field is not None:
+        args["extension_nl"] = unmarshal_ContactExtensionNL(field)
+    else:
+        args["extension_nl"] = None
 
     field = data.get("extension_it", None)
     if field is not None:
