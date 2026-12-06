@@ -1,5 +1,6 @@
 import unittest
 import uuid
+from datetime import datetime, timezone
 from unittest import mock
 
 from requests.models import Response
@@ -60,3 +61,16 @@ class TestRequest(unittest.TestCase):
             res = _api()._request("GET", "/instance/v1/zones/fr-par-1/servers")
 
         self.assertEqual(res.json(), {"servers": [], "total_count": 3})
+
+    def test_datetime_query_param_is_sent_as_rfc3339(self):
+        response = _response(200, b"{}")
+        since = datetime(2026, 12, 1, 8, 30, tzinfo=timezone.utc)
+
+        with mock.patch(
+            "scaleway_core.api.requests.request", return_value=response
+        ) as request:
+            _api()._request("GET", "/tem/v1alpha1/emails", params={"since": since})
+
+        self.assertEqual(
+            request.call_args.kwargs["params"], [("since", "2026-12-01T08:30:00+00:00")]
+        )
