@@ -1327,7 +1327,7 @@ class AuditTrailV1Alpha1API(API):
     ) -> Trail:
         """
         Update a trail.
-        Update the destination of the trail of a specified Organization. Set the `cockpit` destination to change the `target_project_id` to which Audit Trail events are pushed. An omitted or `null` `cockpit` clears the destination and disables forwarding.
+        Update the trail of a specified Organization. Set the `cockpit` destination to change the `target_project_id` to which Audit Trail events are pushed. An omitted or `null` `cockpit` clears the destination and disables forwarding.
         :param region: Region to target. If none is passed will use default region from the config.
         :param organization_id: ID of the Organization whose trail is to be updated.
         :param cockpit: An omitted or `null` `cockpit` clears the destination and disables forwarding.
