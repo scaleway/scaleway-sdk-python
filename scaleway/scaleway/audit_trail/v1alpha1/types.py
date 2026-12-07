@@ -329,6 +329,10 @@ class ResourceType(str, Enum, metaclass=StrEnumMeta):
     ANNOTATIONS_KEY = "annotations_key"
     ANNOTATIONS_VALUE = "annotations_value"
     ANNOTATIONS_BINDING = "annotations_binding"
+    SERVERLESS_JOBS_JOB_DEFINITION = "serverless_jobs_job_definition"
+    SERVERLESS_JOBS_JOB_RUN = "serverless_jobs_job_run"
+    SERVERLESS_JOBS_SECRET = "serverless_jobs_secret"
+    SERVERLESS_JOBS_TRIGGER = "serverless_jobs_trigger"
 
     def __str__(self) -> str:
         return str(self.value)
@@ -365,6 +369,14 @@ class ServerlessFunctionsTriggerInfoInputType(str, Enum, metaclass=StrEnumMeta):
     UNKNOWN_INPUT_TYPE = "unknown_input_type"
     SCW_SQS = "scw_sqs"
     SCW_NATS = "scw_nats"
+
+    def __str__(self) -> str:
+        return str(self.value)
+
+
+class ServerlessJobsTriggerInfoSourceType(str, Enum, metaclass=StrEnumMeta):
+    UNKNOWN_SOURCE_TYPE = "unknown_source_type"
+    CRON = "cron"
 
     def __str__(self) -> str:
         return str(self.value)
@@ -677,6 +689,27 @@ class ServerlessFunctionsTriggerInfo:
 
 
 @dataclass
+class ServerlessJobsJobDefinitionInfo:
+    pass
+
+
+@dataclass
+class ServerlessJobsJobRunInfo:
+    job_definition_id: str
+
+
+@dataclass
+class ServerlessJobsSecretInfo:
+    job_definition_id: str
+
+
+@dataclass
+class ServerlessJobsTriggerInfo:
+    job_definition_id: str
+    source_type: ServerlessJobsTriggerInfoSourceType
+
+
+@dataclass
 class VpcConnectorInfo:
     vpc_id: str
     target_vpc_id: str
@@ -882,6 +915,16 @@ class Resource:
     annotations_value_info: Optional[AnnotationsValueInfo] = None
 
     annotations_binding_info: Optional[AnnotationsBindingInfo] = None
+
+    serverless_jobs_job_definition_info: Optional[ServerlessJobsJobDefinitionInfo] = (
+        None
+    )
+
+    serverless_jobs_job_run_info: Optional[ServerlessJobsJobRunInfo] = None
+
+    serverless_jobs_secret_info: Optional[ServerlessJobsSecretInfo] = None
+
+    serverless_jobs_trigger_info: Optional[ServerlessJobsTriggerInfo] = None
 
     wofl_workflow_definition_info: Optional[WoflWorkflowDefinitionInfo] = None
 
