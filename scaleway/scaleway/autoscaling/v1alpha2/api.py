@@ -365,6 +365,7 @@ class AutoscalingV1Alpha2API(API):
         :param start_time:
         :param end_time:
         :return: :class:`ListLogsResponse <ListLogsResponse>`
+        :deprecated
 
         Usage:
         ::
