@@ -82,15 +82,16 @@ class JobsV1Alpha2API(API):
         local_storage_capacity: int,
         image_uri: str,
         name: Optional[str] = None,
-        description: str,
         command: Optional[str] = None,
         startup_command: Optional[list[str]] = None,
+        description: str,
         args: Optional[list[str]] = None,
         project_id: Optional[str] = None,
         environment_variables: Optional[dict[str, str]] = None,
         job_timeout: Optional[str] = None,
         cron_schedule: Optional[CreateJobDefinitionRequestCronScheduleConfig] = None,
         retry_policy: Optional[RetryPolicy] = None,
+        private_network_id: Optional[str] = None,
     ) -> JobDefinition:
         """
         Create a new job definition in a specified Project.
@@ -100,10 +101,10 @@ class JobsV1Alpha2API(API):
         :param local_storage_capacity: Local storage capacity of the job (in MiB).
         :param image_uri: Image to use for the job.
         :param name: Name of the job definition.
-        :param description: Description of the job.
         :param command: Deprecated: please use startup_command instead.
         :param startup_command: The main executable or entrypoint script to run.
         If both command and startup_command are provided, only startup_command will be used.
+        :param description: Description of the job.
         :param args: Passed to the startup command at runtime.
         Environment variables and secrets can be included, and will be expanded before the arguments are used.
         :param project_id: UUID of the Scaleway Project containing the job.
@@ -111,6 +112,7 @@ class JobsV1Alpha2API(API):
         :param job_timeout: Timeout of the job in seconds.
         :param cron_schedule: Configure a cron for the job.
         :param retry_policy: Retry policy upon a job failure.
+        :param private_network_id: The Private Network must belong to the same Project and region as the job.
         :return: :class:`JobDefinition <JobDefinition>`
 
         Usage:
@@ -140,15 +142,16 @@ class JobsV1Alpha2API(API):
                     local_storage_capacity=local_storage_capacity,
                     image_uri=image_uri,
                     name=name or random_name(prefix="job"),
-                    description=description,
                     command=command,
                     startup_command=startup_command,
+                    description=description,
                     args=args,
                     project_id=project_id,
                     environment_variables=environment_variables,
                     job_timeout=job_timeout,
                     cron_schedule=cron_schedule,
                     retry_policy=retry_policy,
+                    private_network_id=private_network_id,
                 ),
                 self.client,
             ),
@@ -296,6 +299,7 @@ class JobsV1Alpha2API(API):
         job_timeout: Optional[str] = None,
         cron_schedule: Optional[UpdateJobDefinitionRequestCronScheduleConfig] = None,
         retry_policy: Optional[UpdateJobDefinitionRequestUpdateRetryPolicy] = None,
+        private_network_id: Optional[str] = None,
     ) -> JobDefinition:
         """
         Update an existing job definition associated with the specified unique identifier.
@@ -316,6 +320,7 @@ class JobsV1Alpha2API(API):
         :param job_timeout: Timeout of the job in seconds.
         :param cron_schedule: Configure a cron for the job.
         :param retry_policy: Retry policy upon a job failure.
+        :param private_network_id: The Private Network must belong to the same Project and region as the job. Set to an empty string to disconnect the job.
         :return: :class:`JobDefinition <JobDefinition>`
 
         Usage:
@@ -353,6 +358,7 @@ class JobsV1Alpha2API(API):
                     job_timeout=job_timeout,
                     cron_schedule=cron_schedule,
                     retry_policy=retry_policy,
+                    private_network_id=private_network_id,
                 ),
                 self.client,
             ),
