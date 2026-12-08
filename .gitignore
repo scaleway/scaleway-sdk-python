@@ -6,3 +6,6 @@ dist/
 
 # macOS
 .DS_Store
+
+# release artifact
+release_nodes.md
