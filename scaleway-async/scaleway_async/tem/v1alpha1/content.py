@@ -4,6 +4,8 @@
 from .types import (
     DomainStatus,
     EmailStatus,
+    PoolStatus,
+    WebhookEventStatus,
 )
 
 DOMAIN_TRANSIENT_STATUSES: list[DomainStatus] = [
@@ -19,4 +21,16 @@ EMAIL_TRANSIENT_STATUSES: list[EmailStatus] = [
 ]
 """
 Lists transient statutes of the enum :class:`EmailStatus <EmailStatus>`.
+"""
+POOL_TRANSIENT_STATUSES: list[PoolStatus] = [
+    PoolStatus.CREATING,
+]
+"""
+Lists transient statutes of the enum :class:`PoolStatus <PoolStatus>`.
+"""
+WEBHOOK_EVENT_TRANSIENT_STATUSES: list[WebhookEventStatus] = [
+    WebhookEventStatus.SENDING,
+]
+"""
+Lists transient statutes of the enum :class:`WebhookEventStatus <WebhookEventStatus>`.
 """
