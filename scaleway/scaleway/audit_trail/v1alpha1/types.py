@@ -325,7 +325,6 @@ class ResourceType(str, Enum, metaclass=StrEnumMeta):
     WOFL_WORKFLOW_DEFINITION = "wofl_workflow_definition"
     WOFL_WORKFLOW_RUN = "wofl_workflow_run"
     WOFL_WORKFLOW_VERSION = "wofl_workflow_version"
-    KAFK_CLUSTER = "kafk_cluster"
     ANNOTATIONS_KEY = "annotations_key"
     ANNOTATIONS_VALUE = "annotations_value"
     ANNOTATIONS_BINDING = "annotations_binding"
@@ -333,6 +332,7 @@ class ResourceType(str, Enum, metaclass=StrEnumMeta):
     SERVERLESS_JOBS_JOB_RUN = "serverless_jobs_job_run"
     SERVERLESS_JOBS_SECRET = "serverless_jobs_secret"
     SERVERLESS_JOBS_TRIGGER = "serverless_jobs_trigger"
+    KAFKA_CLUSTER = "kafka_cluster"
 
     def __str__(self) -> str:
         return str(self.value)
@@ -546,7 +546,7 @@ class IpamIpInfo:
 
 
 @dataclass
-class KafkClusterInfo:
+class KafkaClusterInfo:
     version: str
     tags: list[str]
     endpoint: str
@@ -926,13 +926,13 @@ class Resource:
 
     serverless_jobs_trigger_info: Optional[ServerlessJobsTriggerInfo] = None
 
+    kafka_cluster_info: Optional[KafkaClusterInfo] = None
+
     wofl_workflow_definition_info: Optional[WoflWorkflowDefinitionInfo] = None
 
     wofl_workflow_run_info: Optional[WoflWorkflowRunInfo] = None
 
     wofl_workflow_version_info: Optional[WoflWorkflowVersionInfo] = None
-
-    kafk_cluster_info: Optional[KafkClusterInfo] = None
 
 
 @dataclass
