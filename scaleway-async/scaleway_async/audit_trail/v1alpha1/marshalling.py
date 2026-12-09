@@ -58,7 +58,7 @@ from .types import (
     InstancePrivateNetworkInterfaceInfo,
     InstanceServerInfo,
     IpamIpInfo,
-    KafkClusterInfo,
+    KafkaClusterInfo,
     KeyManagerKeyInfo,
     KubernetesACLInfo,
     KubernetesClusterInfo,
@@ -1031,10 +1031,10 @@ def unmarshal_IpamIpInfo(data: Any) -> IpamIpInfo:
     return IpamIpInfo(**args)
 
 
-def unmarshal_KafkClusterInfo(data: Any) -> KafkClusterInfo:
+def unmarshal_KafkaClusterInfo(data: Any) -> KafkaClusterInfo:
     if not isinstance(data, dict):
         raise TypeError(
-            "Unmarshalling the type 'KafkClusterInfo' failed as data isn't a dictionary."
+            "Unmarshalling the type 'KafkaClusterInfo' failed as data isn't a dictionary."
         )
 
     args: dict[str, Any] = {}
@@ -1063,7 +1063,7 @@ def unmarshal_KafkClusterInfo(data: Any) -> KafkClusterInfo:
     else:
         args["pn_id"] = None
 
-    return KafkClusterInfo(**args)
+    return KafkaClusterInfo(**args)
 
 
 def unmarshal_KeyManagerKeyInfo(data: Any) -> KeyManagerKeyInfo:
@@ -2390,6 +2390,12 @@ def unmarshal_Resource(data: Any) -> Resource:
     else:
         args["serverless_jobs_trigger_info"] = None
 
+    field = data.get("kafka_cluster_info", None)
+    if field is not None:
+        args["kafka_cluster_info"] = unmarshal_KafkaClusterInfo(field)
+    else:
+        args["kafka_cluster_info"] = None
+
     field = data.get("wofl_workflow_definition_info", None)
     if field is not None:
         args["wofl_workflow_definition_info"] = unmarshal_WoflWorkflowDefinitionInfo(
@@ -2409,12 +2415,6 @@ def unmarshal_Resource(data: Any) -> Resource:
         args["wofl_workflow_version_info"] = unmarshal_WoflWorkflowVersionInfo(field)
     else:
         args["wofl_workflow_version_info"] = None
-
-    field = data.get("kafk_cluster_info", None)
-    if field is not None:
-        args["kafk_cluster_info"] = unmarshal_KafkClusterInfo(field)
-    else:
-        args["kafk_cluster_info"] = None
 
     return Resource(**args)
 
