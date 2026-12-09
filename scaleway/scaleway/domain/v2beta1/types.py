@@ -19,6 +19,16 @@ from ...std.types import (
 )
 
 
+class ContactCheckState(str, Enum, metaclass=StrEnumMeta):
+    UNKNOWN_CONTACT_CHECK_STATE = "unknown_contact_check_state"
+    COMPATIBLE = "compatible"
+    MISSING_PARAMETERS = "missing_parameters"
+    INCOMPATIBLE = "incompatible"
+
+    def __str__(self) -> str:
+        return str(self.value)
+
+
 class ContactEmailStatus(str, Enum, metaclass=StrEnumMeta):
     EMAIL_STATUS_UNKNOWN = "email_status_unknown"
     VALIDATED = "validated"
@@ -214,6 +224,8 @@ class ListContactsRequestOrderBy(str, Enum, metaclass=StrEnumMeta):
     CREATED_AT_DESC = "created_at_desc"
     EMAIL_ASC = "email_asc"
     EMAIL_DESC = "email_desc"
+    DOMAINS_COUNT_ASC = "domains_count_asc"
+    DOMAINS_COUNT_DESC = "domains_count_desc"
 
     def __str__(self) -> str:
         return str(self.value)
@@ -590,6 +602,34 @@ class TldOffer:
     price: Optional[Money] = None
     """
     The price of the offer.
+    """
+
+
+@dataclass
+class CheckContactsCompatibilityResponseContactCheckFinding:
+    rule: str
+    """
+    Name of the evaluated rule.
+    """
+
+    tld: str
+    """
+    TLD the rule applies to.
+    """
+
+    state: ContactCheckState
+    """
+    State of the finding.
+    """
+
+    missing_field: str
+    """
+    Name of the missing contact field (e.g. extension_it.pin).
+    """
+
+    help_message: str
+    """
+    Message helping the user fix the incompatibility or provide the missing information.
     """
 
 
@@ -1002,7 +1042,24 @@ class NewContact:
 @dataclass
 class CheckContactsCompatibilityResponseContactCheckResult:
     compatible: bool
+    """
+    Indicates whether the contact is compatible with the domains or TLDs.
+    """
+
+    state: ContactCheckState
+    """
+    State of the contact check (compatible, missing_parameters or incompatible).
+    """
+
+    findings: list[CheckContactsCompatibilityResponseContactCheckFinding]
+    """
+    Detailed findings of the check, one per evaluated rule.
+    """
+
     error_message: Optional[str] = None
+    """
+    Error message when the contact is not compatible. Superseded by state and findings.
+    """
 
 
 @dataclass
@@ -1066,6 +1123,16 @@ class ContactRoles:
     roles: dict[str, ContactRolesRoles]
     """
     Map of domain names to the contact's roles on each domain.
+    """
+
+    domains_count: int
+    """
+    Number of domains the contact is linked to.
+    """
+
+    compatibility_states: dict[str, ContactCheckState]
+    """
+    Map of the request compatibility_domains to the contact's compatibility state for each domain, evaluated as the compatibility_role.
     """
 
     contact: Optional[Contact] = None
@@ -2436,6 +2503,18 @@ class RegistrarApiListContactsRequest:
     search: Optional[str] = None
     """
     Fuzzy search in firstname, lastname, email, and company_name.
+    """
+
+    compatibility_domains: Optional[list[str]] = field(default_factory=list)
+    """
+    Reference domains to evaluate each listed contact against. Does not filter the list.
+    """
+
+    compatibility_role: Optional[ListContactsRequestRole] = (
+        ListContactsRequestRole.UNKNOWN_ROLE
+    )
+    """
+    Role the listed contacts are evaluated as, only meaningful with compatibility_domains. Defaults to owner.
     """
 
 
