@@ -1530,6 +1530,8 @@ class InstanceV2Alpha1API(API):
         zone: Optional[ScwZone] = None,
     ) -> PrivateNetworkInterface:
         """
+        Detach and delete a private network interface.
+        Detach a private network interface from a server and then delete it.
         :param private_network_interface_id: ID of the private network interface to detach and delete.
         :param zone: Zone to target. If none is passed will use default zone from the config.
         :return: :class:`PrivateNetworkInterface <PrivateNetworkInterface>`
