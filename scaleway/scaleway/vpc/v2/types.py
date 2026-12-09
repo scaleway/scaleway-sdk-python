@@ -101,6 +101,7 @@ class RouteType(str, Enum, metaclass=StrEnumMeta):
     CUSTOM = "custom"
     INTERLINK = "interlink"
     S2S_VPN = "s2s_vpn"
+    PGWY_VPC = "pgwy_vpc"
 
     def __str__(self) -> str:
         return str(self.value)
