@@ -1,5 +1,6 @@
 # This file was automatically generated. DO NOT EDIT.
 # If you have any remark or suggestion do not hesitate to open an issue.
+from .types import ContactCheckState
 from .types import ContactEmailStatus
 from .types import ContactExtensionFRMode
 from .types import ContactExtensionNLLegalForm
@@ -58,6 +59,7 @@ from .types import ContactExtensionIT
 from .types import ContactExtensionNL
 from .types import ContactQuestion
 from .types import TldOffer
+from .types import CheckContactsCompatibilityResponseContactCheckFinding
 from .types import DSRecord
 from .types import RecordChangeAdd
 from .types import RecordChangeClear
@@ -183,6 +185,7 @@ from .api import DomainV2Beta1RegistrarAPI
 from .api import DomainV2Beta1UnauthenticatedRegistrarAPI
 
 __all__ = [
+    "ContactCheckState",
     "ContactEmailStatus",
     "ContactExtensionFRMode",
     "ContactExtensionNLLegalForm",
@@ -241,6 +244,7 @@ __all__ = [
     "ContactExtensionNL",
     "ContactQuestion",
     "TldOffer",
+    "CheckContactsCompatibilityResponseContactCheckFinding",
     "DSRecord",
     "RecordChangeAdd",
     "RecordChangeClear",

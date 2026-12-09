@@ -13,6 +13,7 @@ from scaleway_core.utils import (
     resolve_one_of,
 )
 from .types import (
+    ContactCheckState,
     ContactEmailStatus,
     ContactLegalForm,
     ContactStatus,
@@ -42,6 +43,7 @@ from .types import (
     Host,
     SSLCertificate,
     Task,
+    CheckContactsCompatibilityResponseContactCheckFinding,
     CheckContactsCompatibilityResponseContactCheckResult,
     CheckContactsCompatibilityResponse,
     ClearDNSZoneRecordsResponse,
@@ -838,6 +840,49 @@ def unmarshal_Task(data: Any) -> Task:
     return Task(**args)
 
 
+def unmarshal_CheckContactsCompatibilityResponseContactCheckFinding(
+    data: Any,
+) -> CheckContactsCompatibilityResponseContactCheckFinding:
+    if not isinstance(data, dict):
+        raise TypeError(
+            "Unmarshalling the type 'CheckContactsCompatibilityResponseContactCheckFinding' failed as data isn't a dictionary."
+        )
+
+    args: dict[str, Any] = {}
+
+    field = data.get("rule", None)
+    if field is not None:
+        args["rule"] = field
+    else:
+        args["rule"] = None
+
+    field = data.get("tld", None)
+    if field is not None:
+        args["tld"] = field
+    else:
+        args["tld"] = None
+
+    field = data.get("state", None)
+    if field is not None:
+        args["state"] = field
+    else:
+        args["state"] = ContactCheckState.UNKNOWN_CONTACT_CHECK_STATE
+
+    field = data.get("missing_field", None)
+    if field is not None:
+        args["missing_field"] = field
+    else:
+        args["missing_field"] = None
+
+    field = data.get("help_message", None)
+    if field is not None:
+        args["help_message"] = field
+    else:
+        args["help_message"] = None
+
+    return CheckContactsCompatibilityResponseContactCheckFinding(**args)
+
+
 def unmarshal_CheckContactsCompatibilityResponseContactCheckResult(
     data: Any,
 ) -> CheckContactsCompatibilityResponseContactCheckResult:
@@ -852,7 +897,26 @@ def unmarshal_CheckContactsCompatibilityResponseContactCheckResult(
     if field is not None:
         args["compatible"] = field
     else:
-        args["compatible"] = None
+        args["compatible"] = False
+
+    field = data.get("state", None)
+    if field is not None:
+        args["state"] = field
+    else:
+        args["state"] = ContactCheckState.UNKNOWN_CONTACT_CHECK_STATE
+
+    field = data.get("findings", None)
+    if field is not None:
+        args["findings"] = (
+            [
+                unmarshal_CheckContactsCompatibilityResponseContactCheckFinding(v)
+                for v in field
+            ]
+            if field is not None
+            else None
+        )
+    else:
+        args["findings"] = []
 
     field = data.get("error_message", None)
     if field is not None:
@@ -1916,6 +1980,22 @@ def unmarshal_ContactRoles(data: Any) -> ContactRoles:
         )
     else:
         args["roles"] = {}
+
+    field = data.get("domains_count", None)
+    if field is not None:
+        args["domains_count"] = field
+    else:
+        args["domains_count"] = 0
+
+    field = data.get("compatibility_states", None)
+    if field is not None:
+        args["compatibility_states"] = (
+            {key: ContactCheckState(value) for key, value in field.items()}
+            if field is not None
+            else None
+        )
+    else:
+        args["compatibility_states"] = {}
 
     field = data.get("contact", None)
     if field is not None:

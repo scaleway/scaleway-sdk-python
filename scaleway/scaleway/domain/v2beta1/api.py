@@ -1969,6 +1969,8 @@ class DomainV2Beta1RegistrarAPI(API):
         legal_form: Optional[ContactLegalForm] = None,
         email: Optional[str] = None,
         search: Optional[str] = None,
+        compatibility_domains: Optional[list[str]] = None,
+        compatibility_role: Optional[ListContactsRequestRole] = None,
     ) -> ListContactsResponse:
         """
         List contacts.
@@ -1986,6 +1988,8 @@ class DomainV2Beta1RegistrarAPI(API):
         :param legal_form: Filter by legal form.
         :param email: Filter by email address.
         :param search: Fuzzy search in firstname, lastname, email, and company_name.
+        :param compatibility_domains: Reference domains to evaluate each listed contact against. Does not filter the list.
+        :param compatibility_role: Role the listed contacts are evaluated as, only meaningful with compatibility_domains. Defaults to owner.
         :return: :class:`ListContactsResponse <ListContactsResponse>`
 
         Usage:
@@ -1998,6 +2002,8 @@ class DomainV2Beta1RegistrarAPI(API):
             "GET",
             "/domain/v2beta1/contacts",
             params={
+                "compatibility_domains": compatibility_domains,
+                "compatibility_role": compatibility_role,
                 "domain": domain,
                 "email": email,
                 "email_status": email_status,
@@ -2032,6 +2038,8 @@ class DomainV2Beta1RegistrarAPI(API):
         legal_form: Optional[ContactLegalForm] = None,
         email: Optional[str] = None,
         search: Optional[str] = None,
+        compatibility_domains: Optional[list[str]] = None,
+        compatibility_role: Optional[ListContactsRequestRole] = None,
     ) -> list[ContactRoles]:
         """
         List contacts.
@@ -2049,6 +2057,8 @@ class DomainV2Beta1RegistrarAPI(API):
         :param legal_form: Filter by legal form.
         :param email: Filter by email address.
         :param search: Fuzzy search in firstname, lastname, email, and company_name.
+        :param compatibility_domains: Reference domains to evaluate each listed contact against. Does not filter the list.
+        :param compatibility_role: Role the listed contacts are evaluated as, only meaningful with compatibility_domains. Defaults to owner.
         :return: :class:`list[ContactRoles] <list[ContactRoles]>`
 
         Usage:
@@ -2074,6 +2084,8 @@ class DomainV2Beta1RegistrarAPI(API):
                 "legal_form": legal_form,
                 "email": email,
                 "search": search,
+                "compatibility_domains": compatibility_domains,
+                "compatibility_role": compatibility_role,
             },
         )
 
