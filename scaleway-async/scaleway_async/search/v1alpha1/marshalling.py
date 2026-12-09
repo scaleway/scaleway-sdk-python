@@ -9,6 +9,7 @@ from .types import (
     ObsExporterInfoDestinationType,
     ResourceType,
     BrmServerInfo,
+    IamSSHKeyInfo,
     ObsDatasourceInfo,
     ObsExporterInfo,
     ServerlessContainersContainerInfo,
@@ -37,6 +38,23 @@ def unmarshal_BrmServerInfo(data: Any) -> BrmServerInfo:
         args["ip"] = None
 
     return BrmServerInfo(**args)
+
+
+def unmarshal_IamSSHKeyInfo(data: Any) -> IamSSHKeyInfo:
+    if not isinstance(data, dict):
+        raise TypeError(
+            "Unmarshalling the type 'IamSSHKeyInfo' failed as data isn't a dictionary."
+        )
+
+    args: dict[str, Any] = {}
+
+    field = data.get("fingerprint", None)
+    if field is not None:
+        args["fingerprint"] = field
+    else:
+        args["fingerprint"] = None
+
+    return IamSSHKeyInfo(**args)
 
 
 def unmarshal_ObsDatasourceInfo(data: Any) -> ObsDatasourceInfo:
@@ -272,6 +290,12 @@ def unmarshal_Resource(data: Any) -> Resource:
         args["baremetal_server_info"] = unmarshal_BrmServerInfo(field)
     else:
         args["baremetal_server_info"] = None
+
+    field = data.get("iam_ssh_key_info", None)
+    if field is not None:
+        args["iam_ssh_key_info"] = unmarshal_IamSSHKeyInfo(field)
+    else:
+        args["iam_ssh_key_info"] = None
 
     field = data.get("obs_datasource_info", None)
     if field is not None:

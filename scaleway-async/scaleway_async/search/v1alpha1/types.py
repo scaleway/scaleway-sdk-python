@@ -73,6 +73,7 @@ class ResourceType(str, Enum, metaclass=StrEnumMeta):
     MNQ_NATS_ACCOUNT = "mnq_nats_account"
     SBS_VOLUME = "sbs_volume"
     SBS_SNAPSHOT = "sbs_snapshot"
+    IAM_SSH_KEY = "iam_ssh_key"
     SERVERLESS_JOB_DEFINITION = "serverless_job_definition"
     SERVERLESS_SQLDB_DATABASE = "serverless_sqldb_database"
     SERVERLESS_SQLDB_BACKUP = "serverless_sqldb_backup"
@@ -121,6 +122,14 @@ class BrmServerInfo:
     ip: str
     """
     IP address of the Baremetal server.
+    """
+
+
+@dataclass
+class IamSSHKeyInfo:
+    fingerprint: str
+    """
+    Fingerprint of the SSH key.
     """
 
 
@@ -236,6 +245,8 @@ class Resource:
     serverless_sqldb_backup_info: Optional[ServerlessSqldbBackupInfo] = None
 
     baremetal_server_info: Optional[BrmServerInfo] = None
+
+    iam_ssh_key_info: Optional[IamSSHKeyInfo] = None
 
     obs_datasource_info: Optional[ObsDatasourceInfo] = None
 
