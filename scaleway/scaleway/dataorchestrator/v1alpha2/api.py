@@ -421,12 +421,14 @@ class DataorchestratorV1Alpha2API(API):
         self,
         *,
         workflow_definition_id: str,
+        debug: bool,
         region: Optional[ScwRegion] = None,
         environment_variables: Optional[dict[str, str]] = None,
     ) -> WorkflowRun:
         """
         Run an existing workflow definition using its unique identifier and create a new workflow run.
         :param workflow_definition_id: UUID of the workflow definition to start.
+        :param debug: Defines whether to start the workflow run in debug mode, exposing the input of every task run.
         :param region: Region to target. If none is passed will use default region from the config.
         :param environment_variables: Contextual environment variables for this specific workflow run.
         :return: :class:`WorkflowRun <WorkflowRun>`
@@ -436,6 +438,7 @@ class DataorchestratorV1Alpha2API(API):
 
             result = api.start_workflow_definition(
                 workflow_definition_id="example",
+                debug=False,
             )
         """
 
@@ -452,6 +455,7 @@ class DataorchestratorV1Alpha2API(API):
             body=marshal_StartWorkflowDefinitionRequest(
                 StartWorkflowDefinitionRequest(
                     workflow_definition_id=workflow_definition_id,
+                    debug=debug,
                     region=region,
                     environment_variables=environment_variables,
                 ),
