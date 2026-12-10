@@ -230,6 +230,11 @@ class Secret:
     The SRN of the secret.
     """
 
+    organization_id: str
+    """
+    ID of the Organization containing the secret.
+    """
+
     project_id: str
     """
     ID of the Project containing the secret.
