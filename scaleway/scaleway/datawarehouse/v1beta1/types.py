@@ -29,6 +29,7 @@ class DeploymentStatus(str, Enum, metaclass=StrEnumMeta):
     STOPPING = "stopping"
     STARTING = "starting"
     STOPPED = "stopped"
+    ENCRYPTION_KEY_ERROR = "encryption_key_error"
 
     def __str__(self) -> str:
         return str(self.value)
