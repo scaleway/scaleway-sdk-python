@@ -381,6 +381,11 @@ class TaskRun:
     Run iteration of the task (in loop or retry).
     """
 
+    input: Optional[str] = None
+    """
+    JSON representation of the resolved input of the task, only set when the workflow run was started in debug mode.
+    """
+
     serverless_job_task_run_details: Optional[ServerlessJobsTask] = None
 
     raise_task_run_details: Optional[DefaultTask] = None
@@ -501,6 +506,11 @@ class WorkflowRun:
     workflow_definition_name: str
     """
     Name of the workflow definition.
+    """
+
+    debug: bool
+    """
+    Defines whether the workflow run was started in debug mode.
     """
 
     workflow_version_id: str
@@ -781,6 +791,11 @@ class StartWorkflowDefinitionRequest:
     workflow_definition_id: str
     """
     UUID of the workflow definition to start.
+    """
+
+    debug: bool
+    """
+    Defines whether to start the workflow run in debug mode, exposing the input of every task run.
     """
 
     region: Optional[ScwRegion] = None

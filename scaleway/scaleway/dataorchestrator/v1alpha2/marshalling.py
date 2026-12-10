@@ -514,6 +514,12 @@ def unmarshal_TaskRun(data: Any) -> TaskRun:
     else:
         args["run_iteration"] = 0
 
+    field = data.get("input", None)
+    if field is not None:
+        args["input"] = field
+    else:
+        args["input"] = None
+
     return TaskRun(**args)
 
 
@@ -543,6 +549,12 @@ def unmarshal_WorkflowRun(data: Any) -> WorkflowRun:
     else:
         args["workflow_definition_name"] = None
 
+    field = data.get("debug", None)
+    if field is not None:
+        args["debug"] = field
+    else:
+        args["debug"] = False
+
     field = data.get("workflow_version_id", None)
     if field is not None:
         args["workflow_version_id"] = field
@@ -566,6 +578,20 @@ def unmarshal_WorkflowRun(data: Any) -> WorkflowRun:
         args["status"] = field
     else:
         args["status"] = RunStatus.UNKNOWN_RUN_STATUS
+
+    field = data.get("task_runs", None)
+    if field is not None:
+        args["task_runs"] = (
+            [unmarshal_TaskRun(v) for v in field] if field is not None else None
+        )
+    else:
+        args["task_runs"] = []
+
+    field = data.get("environment_variables", None)
+    if field is not None:
+        args["environment_variables"] = field
+    else:
+        args["environment_variables"] = {}
 
     field = data.get("created_at", None)
     if field is not None:
@@ -598,20 +624,6 @@ def unmarshal_WorkflowRun(data: Any) -> WorkflowRun:
         args["reason"] = field
     else:
         args["reason"] = WorkflowRunReason.UNKNOWN_WORKFLOW_RUN_REASON
-
-    field = data.get("task_runs", None)
-    if field is not None:
-        args["task_runs"] = (
-            [unmarshal_TaskRun(v) for v in field] if field is not None else None
-        )
-    else:
-        args["task_runs"] = []
-
-    field = data.get("environment_variables", None)
-    if field is not None:
-        args["environment_variables"] = field
-    else:
-        args["environment_variables"] = {}
 
     field = data.get("workflow_dsl", None)
     if field is not None:
@@ -783,6 +795,9 @@ def marshal_StartWorkflowDefinitionRequest(
     defaults: ProfileDefaults,
 ) -> dict[str, Any]:
     output: dict[str, Any] = {}
+
+    if request.debug is not None:
+        output["debug"] = request.debug
 
     if request.environment_variables is not None:
         output["environment_variables"] = request.environment_variables
