@@ -122,14 +122,13 @@ class API:
         if method == "POST" or method == "PUT" or method == "PATCH":
             additional_headers["Content-Type"] = "application/json; charset=utf-8"
 
-        if body is None:
-            body = {}
-
-        raw_body: Union[bytes, str]
-        if isinstance(body, bytes):
+        raw_body: Optional[Union[bytes, str]]
+        if method in ("GET", "HEAD"):
+            raw_body = None
+        elif isinstance(body, bytes):
             raw_body = body
         else:
-            raw_body = json.dumps(body) if body is not None else None
+            raw_body = json.dumps(body if body is not None else {})
 
         request_params: List[Tuple[str, Any]] = []
         for k, v in params.items():
