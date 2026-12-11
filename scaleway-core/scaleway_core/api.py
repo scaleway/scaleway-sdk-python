@@ -1,6 +1,7 @@
 import json
 import logging
 from dataclasses import dataclass
+from datetime import datetime
 from typing import IO, Any, Dict, Iterable, List, Mapping, Optional, Tuple, Union
 
 import requests
@@ -139,6 +140,9 @@ class API:
             if isinstance(v, list):
                 for item in v:
                     request_params.append((k, item))
+            elif isinstance(v, datetime):
+                # str(datetime) uses a space instead of "T", which the API rejects
+                request_params.append((k, v.isoformat()))
             else:
                 request_params.append((k, v))
 
