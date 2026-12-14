@@ -59,6 +59,7 @@ from .types import ContactExtensionIT
 from .types import ContactExtensionNL
 from .types import ContactQuestion
 from .types import TldOffer
+from .types import UpdateContactRequestQuestion
 from .types import CheckContactsCompatibilityResponseContactCheckFinding
 from .types import DSRecord
 from .types import RecordChangeAdd
@@ -72,6 +73,7 @@ from .types import DomainRegistrationStatusExternalDomain
 from .types import DomainRegistrationStatusTransfer
 from .types import Tld
 from .types import NewContact
+from .types import UpdateContactRequest
 from .types import CheckContactsCompatibilityResponseContactCheckResult
 from .types import DNSZone
 from .types import DomainDNSSEC
@@ -89,7 +91,6 @@ from .types import RenewableDomain
 from .types import SSLCertificate
 from .types import Task
 from .types import TransferInDomainRequestTransferRequest
-from .types import UpdateContactRequestQuestion
 from .types import AvailableDomain
 from .types import CheckContactsCompatibilityResponse
 from .types import ClearDNSZoneRecordsRequest
@@ -244,6 +245,7 @@ __all__ = [
     "ContactExtensionNL",
     "ContactQuestion",
     "TldOffer",
+    "UpdateContactRequestQuestion",
     "CheckContactsCompatibilityResponseContactCheckFinding",
     "DSRecord",
     "RecordChangeAdd",
@@ -257,6 +259,7 @@ __all__ = [
     "DomainRegistrationStatusTransfer",
     "Tld",
     "NewContact",
+    "UpdateContactRequest",
     "CheckContactsCompatibilityResponseContactCheckResult",
     "DNSZone",
     "DomainDNSSEC",
@@ -274,7 +277,6 @@ __all__ = [
     "SSLCertificate",
     "Task",
     "TransferInDomainRequestTransferRequest",
-    "UpdateContactRequestQuestion",
     "AvailableDomain",
     "CheckContactsCompatibilityResponse",
     "ClearDNSZoneRecordsRequest",

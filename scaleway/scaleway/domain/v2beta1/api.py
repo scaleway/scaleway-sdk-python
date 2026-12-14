@@ -108,6 +108,7 @@ from .types import (
     Task,
     Tld,
     TransferInDomainRequestTransferRequest,
+    UpdateContactRequest,
     UpdateContactRequestQuestion,
     UpdateDNSZoneNameserversRequest,
     UpdateDNSZoneNameserversResponse,
@@ -1621,6 +1622,7 @@ class DomainV2Beta1RegistrarAPI(API):
         project_id: Optional[str] = None,
         owner_contact_id: Optional[str] = None,
         owner_contact: Optional[NewContact] = None,
+        owner_contact_update: Optional[UpdateContactRequest] = None,
         administrative_contact_id: Optional[str] = None,
         administrative_contact: Optional[NewContact] = None,
         technical_contact_id: Optional[str] = None,
@@ -1635,9 +1637,11 @@ class DomainV2Beta1RegistrarAPI(API):
         :param auto_renew: Enable the `auto renew` feature for all the requested domains. This means the domain will be automatically renewed before its expiry date.
         :param project_id: Project ID to create the domains in.
         :param owner_contact_id: ID of the existing contact to use as the domain's owner.
-        One-Of ('owner_contact_type'): at most one of 'owner_contact_id', 'owner_contact' could be set.
+        One-Of ('owner_contact_type'): at most one of 'owner_contact_id', 'owner_contact', 'owner_contact_update' could be set.
         :param owner_contact: New contact to create and use as the domain's owner.
-        One-Of ('owner_contact_type'): at most one of 'owner_contact_id', 'owner_contact' could be set.
+        One-Of ('owner_contact_type'): at most one of 'owner_contact_id', 'owner_contact', 'owner_contact_update' could be set.
+        :param owner_contact_update: Existing owner contact to update during the purchase, without a separate UpdateContact call. Only the fields you set are changed; unset fields keep their current values. The update is applied as soon as the payment is confirmed, even if the domain registration later fails.
+        One-Of ('owner_contact_type'): at most one of 'owner_contact_id', 'owner_contact', 'owner_contact_update' could be set.
         :param administrative_contact_id: ID of the existing contact to use as the domain's administrative contact. Optional; falls back to the owner contact if omitted.
         One-Of ('administrative_contact_type'): at most one of 'administrative_contact_id', 'administrative_contact' could be set.
         :param administrative_contact: New contact to create and use as the domain's administrative contact. Optional; falls back to the owner contact if omitted.
@@ -1669,6 +1673,7 @@ class DomainV2Beta1RegistrarAPI(API):
                     project_id=project_id,
                     owner_contact_id=owner_contact_id,
                     owner_contact=owner_contact,
+                    owner_contact_update=owner_contact_update,
                     administrative_contact_id=administrative_contact_id,
                     administrative_contact=administrative_contact,
                     technical_contact_id=technical_contact_id,
