@@ -606,6 +606,12 @@ class TldOffer:
 
 
 @dataclass
+class UpdateContactRequestQuestion:
+    question: Optional[str] = None
+    answer: Optional[str] = None
+
+
+@dataclass
 class CheckContactsCompatibilityResponseContactCheckFinding:
     rule: str
     """
@@ -1040,6 +1046,113 @@ class NewContact:
 
 
 @dataclass
+class UpdateContactRequest:
+    contact_id: str
+    """
+    ID of the contact to update.
+    """
+
+    lang: StdLanguageCode
+    """
+    Preferred language of the contact.
+    """
+
+    email: Optional[str] = None
+    """
+    Email address of the contact.
+    """
+
+    email_alt: Optional[str] = None
+    """
+    Alternative email address of the contact.
+    """
+
+    phone_number: Optional[str] = None
+    """
+    Phone number of the contact, normalized to +CC.NationalNumber format.
+    """
+
+    fax_number: Optional[str] = None
+    """
+    Fax number of the contact, normalized to +CC.NationalNumber format.
+    """
+
+    address_line_1: Optional[str] = None
+    """
+    First line of the contact's address.
+    """
+
+    address_line_2: Optional[str] = None
+    """
+    Second line of the contact's address.
+    """
+
+    zip: Optional[str] = None
+    """
+    Postal code of the contact.
+    """
+
+    city: Optional[str] = None
+    """
+    City of the contact.
+    """
+
+    country: Optional[str] = None
+    """
+    Country code of the contact (ISO 3166-1 alpha-2 format). Not updatable; returns an error if changed.
+    """
+
+    vat_identification_code: Optional[str] = None
+    """
+    VAT identification code of the contact.
+    """
+
+    company_identification_code: Optional[str] = None
+    """
+    Company identification code of the contact (SIRET/SIREN for French contacts, any format for others).
+    """
+
+    resale: Optional[bool] = False
+    """
+    Indicates whether the contact's information can be resold.
+    """
+
+    extension_fr: Optional[ContactExtensionFR] = None
+    """
+    Additional information required for AFNIC-managed TLDs (.fr, .re, .pm, .yt, .wf, .tf).
+    """
+
+    extension_eu: Optional[ContactExtensionEU] = None
+    """
+    Additional information required for .eu domains. Conditionally required.
+    """
+
+    extension_nl: Optional[ContactExtensionNL] = None
+    """
+    Additional information required for .nl domains. Auto-populated for individuals.
+    """
+
+    extension_it: Optional[ContactExtensionIT] = None
+    """
+    Additional information required for .it domains. Contains a PIN.
+    """
+
+    whois_opt_in: Optional[bool] = False
+    """
+    Indicates whether the contact's information is published in the WHOIS database.
+    """
+
+    state: Optional[str] = None
+    """
+    State or region of the contact.
+    """
+
+    questions: Optional[list[UpdateContactRequestQuestion]] = field(
+        default_factory=list
+    )
+
+
+@dataclass
 class CheckContactsCompatibilityResponseContactCheckResult:
     compatible: bool
     """
@@ -1430,12 +1543,6 @@ class Task:
 class TransferInDomainRequestTransferRequest:
     domain: str
     auth_code: str
-
-
-@dataclass
-class UpdateContactRequestQuestion:
-    question: Optional[str] = None
-    answer: Optional[str] = None
 
 
 @dataclass
@@ -2183,6 +2290,8 @@ class RegistrarApiBuyDomainsRequest:
     owner_contact_id: Optional[str] = None
 
     owner_contact: Optional[NewContact] = None
+
+    owner_contact_update: Optional[UpdateContactRequest] = None
 
     administrative_contact_id: Optional[str] = None
 
