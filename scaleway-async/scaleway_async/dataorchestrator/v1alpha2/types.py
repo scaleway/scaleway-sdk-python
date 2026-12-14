@@ -383,7 +383,7 @@ class TaskRun:
 
     input: Optional[str] = None
     """
-    JSON representation of the resolved input of the task, only set when the workflow run was started in debug mode.
+    JSON representation of the resolved input of the task, only set when the workflow run was started in verbose mode.
     """
 
     serverless_job_task_run_details: Optional[ServerlessJobsTask] = None
@@ -508,9 +508,9 @@ class WorkflowRun:
     Name of the workflow definition.
     """
 
-    debug: bool
+    verbose: bool
     """
-    Defines whether the workflow run was started in debug mode.
+    Defines whether the workflow run was started in verbose mode.
     """
 
     workflow_version_id: str
@@ -793,9 +793,9 @@ class StartWorkflowDefinitionRequest:
     UUID of the workflow definition to start.
     """
 
-    debug: bool
+    verbose: bool
     """
-    Defines whether to start the workflow run in debug mode, exposing the input of every task run.
+    Defines whether to start the workflow run in verbose mode, exposing the input of every task run.
     """
 
     region: Optional[ScwRegion] = None

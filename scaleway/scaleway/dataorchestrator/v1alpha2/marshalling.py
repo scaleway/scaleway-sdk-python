@@ -549,11 +549,11 @@ def unmarshal_WorkflowRun(data: Any) -> WorkflowRun:
     else:
         args["workflow_definition_name"] = None
 
-    field = data.get("debug", None)
+    field = data.get("verbose", None)
     if field is not None:
-        args["debug"] = field
+        args["verbose"] = field
     else:
-        args["debug"] = False
+        args["verbose"] = False
 
     field = data.get("workflow_version_id", None)
     if field is not None:
@@ -796,8 +796,8 @@ def marshal_StartWorkflowDefinitionRequest(
 ) -> dict[str, Any]:
     output: dict[str, Any] = {}
 
-    if request.debug is not None:
-        output["debug"] = request.debug
+    if request.verbose is not None:
+        output["verbose"] = request.verbose
 
     if request.environment_variables is not None:
         output["environment_variables"] = request.environment_variables
