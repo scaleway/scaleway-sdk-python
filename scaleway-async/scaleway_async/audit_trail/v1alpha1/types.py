@@ -24,6 +24,8 @@ class Action(str, Enum, metaclass=StrEnumMeta):
     CREATE = "create"
     UPDATE = "update"
     DELETE = "delete"
+    ATTACH = "attach"
+    DETACH = "detach"
 
     def __str__(self) -> str:
         return str(self.value)

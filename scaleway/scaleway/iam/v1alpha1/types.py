@@ -199,6 +199,7 @@ class PermissionSetScopeType(str, Enum, metaclass=StrEnumMeta):
     PROJECTS = "projects"
     ORGANIZATION = "organization"
     ACCOUNT_ROOT_USER = "account_root_user"
+    FOLDER = "folder"
 
     def __str__(self) -> str:
         return str(self.value)
