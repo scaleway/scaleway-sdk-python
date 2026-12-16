@@ -899,12 +899,12 @@ class ListInvoicesRequest:
 
     billing_period_start_after: Optional[datetime] = None
     """
-    Return only invoice with start date greater than billing_period_start.
+    Return only invoice with start date greater than the first day of the month of billing_period_start.
     """
 
     billing_period_start_before: Optional[datetime] = None
     """
-    Return only invoice with start date less than billing_period_start.
+    Return only invoice with start date less than the last day of the month of billing_period_start.
     """
 
     invoice_type: Optional[InvoiceType] = InvoiceType.UNKNOWN_TYPE
