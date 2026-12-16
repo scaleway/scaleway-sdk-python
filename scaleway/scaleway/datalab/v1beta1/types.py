@@ -126,6 +126,16 @@ class ClusterVersion:
     The version of the cluster.
     """
 
+    srn: str
+    """
+    The SRN of the cluster version.
+    """
+
+    region: ScwRegion
+    """
+    The region on which the cluster version is available.
+    """
+
     disabled: bool
     """
     Whether the cluster version is disabled.
@@ -176,6 +186,16 @@ class NotebookVersion:
     version: str
     """
     The version of the notebook.
+    """
+
+    srn: str
+    """
+    The SRN of the notebook version.
+    """
+
+    region: ScwRegion
+    """
+    The region on which the notebook version is available.
     """
 
     disabled: bool
@@ -246,6 +266,11 @@ class Datalab:
     id: str
     """
     The unique identifier of the cluster.
+    """
+
+    srn: str
+    """
+    The SRN of the cluster.
     """
 
     project_id: str
@@ -348,6 +373,16 @@ class NodeType:
     description: str
     """
     The description of the node type.
+    """
+
+    srn: str
+    """
+    The SRN of the node type.
+    """
+
+    region: ScwRegion
+    """
+    The region of the node type.
     """
 
     vcpus: int
