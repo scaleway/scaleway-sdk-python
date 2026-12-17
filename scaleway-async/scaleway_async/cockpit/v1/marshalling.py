@@ -900,6 +900,12 @@ def unmarshal_Grafana(data: Any) -> Grafana:
     else:
         args["project_id"] = None
 
+    field = data.get("grafana_org_id", None)
+    if field is not None:
+        args["grafana_org_id"] = field
+    else:
+        args["grafana_org_id"] = 0
+
     field = data.get("srn", None)
     if field is not None:
         args["srn"] = field
