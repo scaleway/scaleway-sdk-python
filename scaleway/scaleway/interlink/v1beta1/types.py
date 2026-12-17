@@ -395,7 +395,7 @@ class Partner:
 
     logo_url: str
     """
-    Image URL of the partner's logo.
+    Image URL of the partner's logo (Light version).
     """
 
     portal_url: str
@@ -406,6 +406,11 @@ class Partner:
     l3_connectivity: bool
     """
     Whether or not the partner supports L3 connectivity.
+    """
+
+    logo_dark_url: str
+    """
+    Image URL of the partner's logo (Dark version).
     """
 
     region: ScwRegion

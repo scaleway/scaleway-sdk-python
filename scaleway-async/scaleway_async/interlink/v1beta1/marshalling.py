@@ -448,6 +448,12 @@ def unmarshal_Partner(data: Any) -> Partner:
     else:
         args["l3_connectivity"] = False
 
+    field = data.get("logo_dark_url", None)
+    if field is not None:
+        args["logo_dark_url"] = field
+    else:
+        args["logo_dark_url"] = None
+
     field = data.get("region", None)
     if field is not None:
         args["region"] = field
