@@ -130,6 +130,12 @@ def unmarshal_Datalab(data: Any) -> Datalab:
     else:
         args["id"] = None
 
+    field = data.get("srn", None)
+    if field is not None:
+        args["srn"] = field
+    else:
+        args["srn"] = None
+
     field = data.get("project_id", None)
     if field is not None:
         args["project_id"] = field
@@ -154,6 +160,18 @@ def unmarshal_Datalab(data: Any) -> Datalab:
     else:
         args["tags"] = []
 
+    field = data.get("main", None)
+    if field is not None:
+        args["main"] = unmarshal_DatalabSparkMain(field)
+    else:
+        args["main"] = None
+
+    field = data.get("worker", None)
+    if field is not None:
+        args["worker"] = unmarshal_DatalabSparkWorker(field)
+    else:
+        args["worker"] = None
+
     field = data.get("status", None)
     if field is not None:
         args["status"] = field
@@ -171,18 +189,6 @@ def unmarshal_Datalab(data: Any) -> Datalab:
         args["has_notebook"] = field
     else:
         args["has_notebook"] = False
-
-    field = data.get("main", None)
-    if field is not None:
-        args["main"] = unmarshal_DatalabSparkMain(field)
-    else:
-        args["main"] = None
-
-    field = data.get("worker", None)
-    if field is not None:
-        args["worker"] = unmarshal_DatalabSparkWorker(field)
-    else:
-        args["worker"] = None
 
     field = data.get("spark_version", None)
     if field is not None:
@@ -242,6 +248,18 @@ def unmarshal_ClusterVersion(data: Any) -> ClusterVersion:
         args["version"] = field
     else:
         args["version"] = None
+
+    field = data.get("srn", None)
+    if field is not None:
+        args["srn"] = field
+    else:
+        args["srn"] = None
+
+    field = data.get("region", None)
+    if field is not None:
+        args["region"] = field
+    else:
+        args["region"] = None
 
     field = data.get("disabled", None)
     if field is not None:
@@ -385,6 +403,18 @@ def unmarshal_NodeType(data: Any) -> NodeType:
     else:
         args["description"] = None
 
+    field = data.get("srn", None)
+    if field is not None:
+        args["srn"] = field
+    else:
+        args["srn"] = None
+
+    field = data.get("region", None)
+    if field is not None:
+        args["region"] = field
+    else:
+        args["region"] = None
+
     field = data.get("vcpus", None)
     if field is not None:
         args["vcpus"] = field
@@ -482,6 +512,18 @@ def unmarshal_NotebookVersion(data: Any) -> NotebookVersion:
         args["version"] = field
     else:
         args["version"] = None
+
+    field = data.get("srn", None)
+    if field is not None:
+        args["srn"] = field
+    else:
+        args["srn"] = None
+
+    field = data.get("region", None)
+    if field is not None:
+        args["region"] = field
+    else:
+        args["region"] = None
 
     field = data.get("disabled", None)
     if field is not None:
