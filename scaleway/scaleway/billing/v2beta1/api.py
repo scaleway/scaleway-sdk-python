@@ -249,8 +249,8 @@ class BillingV2Beta1API(API):
         List invoices.
         List all your invoices, filtering by `start_date` and `invoice_type`. Each invoice has its own ID.
         :param organization_id: Organization ID. If specified, only invoices from this Organization will be returned.
-        :param billing_period_start_after: Return only invoice with start date greater than billing_period_start.
-        :param billing_period_start_before: Return only invoice with start date less than billing_period_start.
+        :param billing_period_start_after: Return only invoice with start date greater than the first day of the month of billing_period_start.
+        :param billing_period_start_before: Return only invoice with start date less than the last day of the month of billing_period_start.
         :param invoice_type: Invoice type. It can either be `periodic`, `purchase` or `credit_note`.
         :param page: Page number.
         :param page_size: Positive integer lower or equal to 100 to select the number of items to return.
@@ -296,8 +296,8 @@ class BillingV2Beta1API(API):
         List invoices.
         List all your invoices, filtering by `start_date` and `invoice_type`. Each invoice has its own ID.
         :param organization_id: Organization ID. If specified, only invoices from this Organization will be returned.
-        :param billing_period_start_after: Return only invoice with start date greater than billing_period_start.
-        :param billing_period_start_before: Return only invoice with start date less than billing_period_start.
+        :param billing_period_start_after: Return only invoice with start date greater than the first day of the month of billing_period_start.
+        :param billing_period_start_before: Return only invoice with start date less than the last day of the month of billing_period_start.
         :param invoice_type: Invoice type. It can either be `periodic`, `purchase` or `credit_note`.
         :param page: Page number.
         :param page_size: Positive integer lower or equal to 100 to select the number of items to return.
