@@ -108,6 +108,7 @@ from .types import (
     ZonedApiCreateSubscriberRequest,
     ZonedApiDetachPrivateNetworkRequest,
     ZonedApiMigrateLbRequest,
+    ZonedApiMoveIpamRegionalIPRequest,
     ZonedApiRemoveBackendServersRequest,
     AclSpec,
     ZonedApiSetAclsRequest,
@@ -3365,6 +3366,18 @@ def marshal_ZonedApiMigrateLbRequest(
 
     if request.type_ is not None:
         output["type"] = request.type_
+
+    return output
+
+
+def marshal_ZonedApiMoveIpamRegionalIPRequest(
+    request: ZonedApiMoveIpamRegionalIPRequest,
+    defaults: ProfileDefaults,
+) -> dict[str, Any]:
+    output: dict[str, Any] = {}
+
+    if request.ipam_id is not None:
+        output["ipam_id"] = request.ipam_id
 
     return output
 
