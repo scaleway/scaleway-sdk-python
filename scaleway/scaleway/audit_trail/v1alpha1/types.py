@@ -14,6 +14,10 @@ from scaleway_core.utils import (
     StrEnumMeta,
 )
 
+from ...resource.v1.types import (
+    ResourceType as ResourceV1ResourceType,
+)
+
 from ...std.types import (
     CountryCode as StdCountryCode,
 )
@@ -783,6 +787,8 @@ class WoflWorkflowVersionInfo:
 class Resource:
     id: str
     type_: ResourceType
+    resource_type: ResourceV1ResourceType
+    resource_srn: str
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
     deleted_at: Optional[datetime] = None
