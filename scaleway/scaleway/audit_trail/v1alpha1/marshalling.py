@@ -1922,6 +1922,18 @@ def unmarshal_Resource(data: Any) -> Resource:
     else:
         args["type_"] = None
 
+    field = data.get("resource_type", None)
+    if field is not None:
+        args["resource_type"] = field
+    else:
+        args["resource_type"] = None
+
+    field = data.get("resource_srn", None)
+    if field is not None:
+        args["resource_srn"] = field
+    else:
+        args["resource_srn"] = None
+
     field = data.get("created_at", None)
     if field is not None:
         args["created_at"] = parser.isoparse(field) if isinstance(field, str) else field
