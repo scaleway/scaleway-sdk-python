@@ -111,6 +111,7 @@ from .types import (
     ZonedApiCreateSubscriberRequest,
     ZonedApiDetachPrivateNetworkRequest,
     ZonedApiMigrateLbRequest,
+    ZonedApiMoveIpamRegionalIPRequest,
     ZonedApiRemoveBackendServersRequest,
     ZonedApiSetAclsRequest,
     ZonedApiSetBackendServersRequest,
@@ -190,6 +191,7 @@ from .marshalling import (
     marshal_ZonedApiCreateSubscriberRequest,
     marshal_ZonedApiDetachPrivateNetworkRequest,
     marshal_ZonedApiMigrateLbRequest,
+    marshal_ZonedApiMoveIpamRegionalIPRequest,
     marshal_ZonedApiRemoveBackendServersRequest,
     marshal_ZonedApiSetAclsRequest,
     marshal_ZonedApiSetBackendServersRequest,
@@ -934,6 +936,45 @@ class LbV1ZonedAPI(API):
 
         self._throw_on_error(res)
         return unmarshal_IpamIP(res.json())
+
+    async def move_ipam_regional_ip(
+        self,
+        *,
+        lb_id: str,
+        ipam_id: str,
+        zone: Optional[ScwZone] = None,
+    ) -> None:
+        """
+        :param lb_id: Load Balancer ID.
+        :param ipam_id: Ipam ID.
+        :param zone: Zone to target. If none is passed will use default zone from the config.
+
+        Usage:
+        ::
+
+            result = await api.move_ipam_regional_ip(
+                lb_id="example",
+                ipam_id="example",
+            )
+        """
+
+        param_zone = validate_path_param("zone", zone or self.client.default_zone)
+        param_lb_id = validate_path_param("lb_id", lb_id)
+
+        res = self._request(
+            "POST",
+            f"/lb/v1/zones/{param_zone}/lbs/{param_lb_id}/move-ipam",
+            body=marshal_ZonedApiMoveIpamRegionalIPRequest(
+                ZonedApiMoveIpamRegionalIPRequest(
+                    lb_id=lb_id,
+                    ipam_id=ipam_id,
+                    zone=zone,
+                ),
+                self.client,
+            ),
+        )
+
+        self._throw_on_error(res)
 
     async def list_backends(
         self,

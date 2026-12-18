@@ -4145,6 +4145,24 @@ class ZonedApiMigrateLbRequest:
 
 
 @dataclass
+class ZonedApiMoveIpamRegionalIPRequest:
+    lb_id: str
+    """
+    Load Balancer ID.
+    """
+
+    ipam_id: str
+    """
+    Ipam ID.
+    """
+
+    zone: Optional[ScwZone] = None
+    """
+    Zone to target. If none is passed will use default zone from the config.
+    """
+
+
+@dataclass
 class ZonedApiReleaseIpRequest:
     ip_id: str
     """
