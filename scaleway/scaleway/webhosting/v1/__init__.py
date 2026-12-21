@@ -33,6 +33,7 @@ from .types import OfferOptionName
 from .types import OfferOptionWarning
 from .types import PlatformPlatformGroup
 from .types import ProgressStatus
+from .content import PROGRESS_TRANSIENT_STATUSES
 from .types import AutoConfigDomainDns
 from .types import PlatformControlPanelUrls
 from .types import HostingDomainCustomDomain
@@ -185,6 +186,7 @@ __all__ = [
     "OfferOptionWarning",
     "PlatformPlatformGroup",
     "ProgressStatus",
+    "PROGRESS_TRANSIENT_STATUSES",
     "AutoConfigDomainDns",
     "PlatformControlPanelUrls",
     "HostingDomainCustomDomain",
