@@ -20,6 +20,7 @@ from .types import (
     ListAclRequestOrderBy,
     ListBackendsRequestOrderBy,
     ListCertificatesRequestOrderBy,
+    ListFailoverGroupsRequestOrderBy,
     ListFrontendsRequestOrderBy,
     ListIpsRequestIpType,
     ListLbsRequestOrderBy,
@@ -50,6 +51,7 @@ from .types import (
     CreateLbRequest,
     CreateRouteRequest,
     CreateSubscriberRequest,
+    FailoverGroup,
     Frontend,
     HealthCheck,
     HealthCheckHttpConfig,
@@ -68,6 +70,7 @@ from .types import (
     ListBackendStatsResponse,
     ListBackendsResponse,
     ListCertificatesResponse,
+    ListFailoverGroupsResponse,
     ListFrontendsResponse,
     ListIpsResponse,
     ListLbPrivateNetworksResponse,
@@ -147,6 +150,7 @@ from .marshalling import (
     unmarshal_ListBackendStatsResponse,
     unmarshal_ListBackendsResponse,
     unmarshal_ListCertificatesResponse,
+    unmarshal_ListFailoverGroupsResponse,
     unmarshal_ListFrontendsResponse,
     unmarshal_ListIpsResponse,
     unmarshal_ListLbPrivateNetworksResponse,
@@ -604,7 +608,7 @@ class LbV1ZonedAPI(API):
     ) -> Lb:
         """
         Attach a public IPAM IP address to a Load Balancer.
-        Attach one or several public IPAM IP addresses to a given Load Balancer, specified by its Load Balancer ID. The attached IPAM IP addresses are used for the public traffic of the Load Balancer.
+        Attach one or several public IPAM IP addresses to a given Load Balancer, specified by its Load Balancer ID. The attached IPAM IP addresses are used for the public traffic of the Load Balancer. Note that you can attach the same regional IP to several LBs (max. 1 per zone) for cross-zone fail-over.
         :param lb_id: Load Balancer ID.
         :param ipam_ip_ids: ID of an IPAM IP address to attach to the Load Balancer.
         :param zone: Zone to target. If none is passed will use default zone from the config.
@@ -975,6 +979,97 @@ class LbV1ZonedAPI(API):
         )
 
         self._throw_on_error(res)
+
+    def list_failover_groups(
+        self,
+        *,
+        zone: Optional[ScwZone] = None,
+        order_by: Optional[ListFailoverGroupsRequestOrderBy] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        project_id: Optional[str] = None,
+        lb_id: Optional[str] = None,
+        ipam_id: Optional[str] = None,
+    ) -> ListFailoverGroupsResponse:
+        """
+        List LBs failover groups.
+        List failover groups for Load Balancers which share regional IPAM IP addresses.
+        :param zone: Zone to target. If none is passed will use default zone from the config.
+        :param order_by: Sort order of failover groups in the response.
+        :param page: The page number to return, from the paginated results.
+        :param page_size: Number of groups to return.
+        :param project_id: Scaleway Project ID to filter for.
+        :param lb_id: Load Balancer ID to filter for.
+        :param ipam_id: Ipam ID to filter for.
+        :return: :class:`ListFailoverGroupsResponse <ListFailoverGroupsResponse>`
+
+        Usage:
+        ::
+
+            result = api.list_failover_groups()
+        """
+
+        param_zone = validate_path_param("zone", zone or self.client.default_zone)
+
+        res = self._request(
+            "GET",
+            f"/lb/v1/zones/{param_zone}/failover-groups",
+            params={
+                "ipam_id": ipam_id,
+                "lb_id": lb_id,
+                "order_by": order_by,
+                "page": page,
+                "page_size": page_size or self.client.default_page_size,
+                "project_id": project_id or self.client.default_project_id,
+            },
+        )
+
+        self._throw_on_error(res)
+        return unmarshal_ListFailoverGroupsResponse(res.json())
+
+    def list_failover_groups_all(
+        self,
+        *,
+        zone: Optional[ScwZone] = None,
+        order_by: Optional[ListFailoverGroupsRequestOrderBy] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        project_id: Optional[str] = None,
+        lb_id: Optional[str] = None,
+        ipam_id: Optional[str] = None,
+    ) -> list[FailoverGroup]:
+        """
+        List LBs failover groups.
+        List failover groups for Load Balancers which share regional IPAM IP addresses.
+        :param zone: Zone to target. If none is passed will use default zone from the config.
+        :param order_by: Sort order of failover groups in the response.
+        :param page: The page number to return, from the paginated results.
+        :param page_size: Number of groups to return.
+        :param project_id: Scaleway Project ID to filter for.
+        :param lb_id: Load Balancer ID to filter for.
+        :param ipam_id: Ipam ID to filter for.
+        :return: :class:`list[FailoverGroup] <list[FailoverGroup]>`
+
+        Usage:
+        ::
+
+            result = api.list_failover_groups_all()
+        """
+
+        return fetch_all_pages(
+            type=ListFailoverGroupsResponse,
+            key="failover_groups",
+            fetcher=self.list_failover_groups,
+            args={
+                "zone": zone,
+                "order_by": order_by,
+                "page": page,
+                "page_size": page_size,
+                "project_id": project_id,
+                "lb_id": lb_id,
+                "ipam_id": ipam_id,
+            },
+        )
 
     def list_backends(
         self,
