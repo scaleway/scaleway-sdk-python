@@ -117,6 +117,7 @@ from .types import (
     UpdateDNSZoneRequest,
 )
 from .content import (
+    CONTACT_TRANSIENT_STATUSES,
     DOMAIN_TRANSIENT_STATUSES,
     SSL_CERTIFICATE_TRANSIENT_STATUSES,
 )
@@ -2122,6 +2123,40 @@ class DomainV2Beta1RegistrarAPI(API):
 
         self._throw_on_error(res)
         return unmarshal_Contact(res.json())
+
+    def wait_for_contact(
+        self,
+        *,
+        contact_id: str,
+        options: Optional[WaitForOptions[Contact, bool]] = None,
+    ) -> Contact:
+        """
+        Get a contact.
+        Retrieve a contact's details from the registrar using the given contact's ID.
+        :param contact_id: ID of the contact to retrieve.
+        :return: :class:`Contact <Contact>`
+
+        Usage:
+        ::
+
+            result = api.get_contact(
+                contact_id="example",
+            )
+        """
+
+        if not options:
+            options = WaitForOptions()
+
+        if not options.stop:
+            options.stop = lambda res: res.status not in CONTACT_TRANSIENT_STATUSES
+
+        return wait_for_resource(
+            fetcher=self.get_contact,
+            options=options,
+            args={
+                "contact_id": contact_id,
+            },
+        )
 
     def update_contact(
         self,
