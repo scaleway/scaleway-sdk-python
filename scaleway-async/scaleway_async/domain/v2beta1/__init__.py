@@ -6,6 +6,7 @@ from .types import ContactExtensionFRMode
 from .types import ContactExtensionNLLegalForm
 from .types import ContactLegalForm
 from .types import ContactStatus
+from .content import CONTACT_TRANSIENT_STATUSES
 from .types import DNSZoneStatus
 from .content import DNS_ZONE_TRANSIENT_STATUSES
 from .types import DSRecordAlgorithm
@@ -19,6 +20,7 @@ from .content import DOMAIN_TRANSIENT_STATUSES
 from .types import HostStatus
 from .content import HOST_TRANSIENT_STATUSES
 from .types import InboundTransferStatus
+from .content import INBOUND_TRANSFER_TRANSIENT_STATUSES
 from .types import LinkedProduct
 from .types import ListContactsRequestOrderBy
 from .types import ListContactsRequestRole
@@ -192,6 +194,7 @@ __all__ = [
     "ContactExtensionNLLegalForm",
     "ContactLegalForm",
     "ContactStatus",
+    "CONTACT_TRANSIENT_STATUSES",
     "DNSZoneStatus",
     "DNS_ZONE_TRANSIENT_STATUSES",
     "DSRecordAlgorithm",
@@ -205,6 +208,7 @@ __all__ = [
     "HostStatus",
     "HOST_TRANSIENT_STATUSES",
     "InboundTransferStatus",
+    "INBOUND_TRANSFER_TRANSIENT_STATUSES",
     "LinkedProduct",
     "ListContactsRequestOrderBy",
     "ListContactsRequestRole",
