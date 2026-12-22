@@ -1980,6 +1980,12 @@ def unmarshal_Scim(data: Any) -> Scim:
 
     args: dict[str, Any] = {}
 
+    field = data.get("srn", None)
+    if field is not None:
+        args["srn"] = field
+    else:
+        args["srn"] = None
+
     field = data.get("id", None)
     if field is not None:
         args["id"] = field

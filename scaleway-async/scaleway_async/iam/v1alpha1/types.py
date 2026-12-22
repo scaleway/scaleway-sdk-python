@@ -2545,6 +2545,11 @@ class Saml:
 
 @dataclass
 class Scim:
+    srn: str
+    """
+    SRN of the SCIM configuration.
+    """
+
     id: str
     """
     ID of the SCIM configuration.
