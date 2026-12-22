@@ -429,7 +429,7 @@ class DeleteArtifactsRequest:
     Region to target. If none is passed will use default region from the config.
     """
 
-    artifact_id: Optional[list[str]] = field(default_factory=list)
+    artifact_ids: Optional[list[str]] = field(default_factory=list)
 
 
 @dataclass
