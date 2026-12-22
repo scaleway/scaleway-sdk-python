@@ -937,12 +937,12 @@ class ArtifactregistryV1Alpha1API(API):
         self,
         *,
         region: Optional[ScwRegion] = None,
-        artifact_id: Optional[list[str]] = None,
+        artifact_ids: Optional[list[str]] = None,
     ) -> None:
         """
         Delete one or many artifact(s), all its/their associated tags and all its/their associated blobs.
         :param region: Region to target. If none is passed will use default region from the config.
-        :param artifact_id:
+        :param artifact_ids:
 
         Usage:
         ::
@@ -958,7 +958,7 @@ class ArtifactregistryV1Alpha1API(API):
             "DELETE",
             f"/artifact-registry/v1alpha1/regions/{param_region}/artifacts",
             params={
-                "artifact_id": artifact_id,
+                "artifact_ids": artifact_ids,
             },
         )
 
