@@ -27,6 +27,7 @@ class ResourceType(str, Enum, metaclass=StrEnumMeta):
     IAM_SAML = "iam_saml"
     IAM_SAML_CERTIFICATE = "iam_saml_certificate"
     IAM_SCIM = "iam_scim"
+    IAM_SCIM_TOKEN = "iam_scim_token"
     SECRET_MANAGER_SECRET = "secret_manager_secret"
     SECRET_MANAGER_SECRET_VERSION = "secret_manager_secret_version"
     KEY_MANAGER_KEY = "key_manager_key"

@@ -353,6 +353,7 @@ class RuleSpecs:
 class ScimToken:
     id: str
     scim_id: str
+    srn: str
     created_at: Optional[datetime] = None
     expires_at: Optional[datetime] = None
 
