@@ -114,7 +114,7 @@ from .types import (
     ZonedApiCreateSubscriberRequest,
     ZonedApiDetachPrivateNetworkRequest,
     ZonedApiMigrateLbRequest,
-    ZonedApiMoveIpamRegionalIPRequest,
+    ZonedApiMoveRegionalIpamIPRequest,
     ZonedApiRemoveBackendServersRequest,
     ZonedApiSetAclsRequest,
     ZonedApiSetBackendServersRequest,
@@ -195,7 +195,7 @@ from .marshalling import (
     marshal_ZonedApiCreateSubscriberRequest,
     marshal_ZonedApiDetachPrivateNetworkRequest,
     marshal_ZonedApiMigrateLbRequest,
-    marshal_ZonedApiMoveIpamRegionalIPRequest,
+    marshal_ZonedApiMoveRegionalIpamIPRequest,
     marshal_ZonedApiRemoveBackendServersRequest,
     marshal_ZonedApiSetAclsRequest,
     marshal_ZonedApiSetBackendServersRequest,
@@ -941,7 +941,7 @@ class LbV1ZonedAPI(API):
         self._throw_on_error(res)
         return unmarshal_IpamIP(res.json())
 
-    def move_ipam_regional_ip(
+    def move_regional_ipam_ip(
         self,
         *,
         lb_id: str,
@@ -956,7 +956,7 @@ class LbV1ZonedAPI(API):
         Usage:
         ::
 
-            result = api.move_ipam_regional_ip(
+            result = api.move_regional_ipam_ip(
                 lb_id="example",
                 ipam_id="example",
             )
@@ -967,9 +967,9 @@ class LbV1ZonedAPI(API):
 
         res = self._request(
             "POST",
-            f"/lb/v1/zones/{param_zone}/lbs/{param_lb_id}/move-ipam",
-            body=marshal_ZonedApiMoveIpamRegionalIPRequest(
-                ZonedApiMoveIpamRegionalIPRequest(
+            f"/lb/v1/zones/{param_zone}/lbs/{param_lb_id}/move-regional-ipam-ip",
+            body=marshal_ZonedApiMoveRegionalIpamIPRequest(
+                ZonedApiMoveRegionalIpamIPRequest(
                     lb_id=lb_id,
                     ipam_id=ipam_id,
                     zone=zone,

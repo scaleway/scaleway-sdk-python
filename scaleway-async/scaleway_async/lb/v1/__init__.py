@@ -174,7 +174,7 @@ from .types import ZonedApiListLbsRequest
 from .types import ZonedApiListRoutesRequest
 from .types import ZonedApiListSubscriberRequest
 from .types import ZonedApiMigrateLbRequest
-from .types import ZonedApiMoveIpamRegionalIPRequest
+from .types import ZonedApiMoveRegionalIpamIPRequest
 from .types import ZonedApiReleaseIpRequest
 from .types import ZonedApiRemoveBackendServersRequest
 from .types import ZonedApiSetAclsRequest
@@ -369,7 +369,7 @@ __all__ = [
     "ZonedApiListRoutesRequest",
     "ZonedApiListSubscriberRequest",
     "ZonedApiMigrateLbRequest",
-    "ZonedApiMoveIpamRegionalIPRequest",
+    "ZonedApiMoveRegionalIpamIPRequest",
     "ZonedApiReleaseIpRequest",
     "ZonedApiRemoveBackendServersRequest",
     "ZonedApiSetAclsRequest",

@@ -4230,7 +4230,7 @@ class ZonedApiMigrateLbRequest:
 
 
 @dataclass
-class ZonedApiMoveIpamRegionalIPRequest:
+class ZonedApiMoveRegionalIpamIPRequest:
     lb_id: str
     """
     Load Balancer ID.
