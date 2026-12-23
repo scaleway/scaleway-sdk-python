@@ -268,6 +268,11 @@ class Key:
     ID of the Project containing the key.
     """
 
+    organization_id: str
+    """
+    ID of the Organization containing the key.
+    """
+
     name: str
     """
     Name of the key.

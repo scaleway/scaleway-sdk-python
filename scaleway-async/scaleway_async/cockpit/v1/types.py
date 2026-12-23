@@ -1109,6 +1109,11 @@ class Grafana:
     ID of the project.
     """
 
+    grafana_org_id: int
+    """
+    Grafana org id.
+    """
+
     srn: str
     """
     The SRN of the grafana.

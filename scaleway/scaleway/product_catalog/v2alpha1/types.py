@@ -111,6 +111,7 @@ class PublicCatalogProductPropertiesGenerativeApisTask(
     AUDIO_TRANSCRIPTION = "audio_transcription"
     CODE = "code"
     OCR = "ocr"
+    DECISION = "decision"
 
     def __str__(self) -> str:
         return str(self.value)

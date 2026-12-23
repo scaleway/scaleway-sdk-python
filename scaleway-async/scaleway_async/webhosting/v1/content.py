@@ -6,6 +6,7 @@ from .types import (
     DomainAvailabilityStatus,
     DomainStatus,
     HostingStatus,
+    ProgressStatus,
 )
 
 BACKUP_TRANSIENT_STATUSES: list[BackupStatus] = [
@@ -35,4 +36,11 @@ HOSTING_TRANSIENT_STATUSES: list[HostingStatus] = [
 ]
 """
 Lists transient statutes of the enum :class:`HostingStatus <HostingStatus>`.
+"""
+PROGRESS_TRANSIENT_STATUSES: list[ProgressStatus] = [
+    ProgressStatus.PENDING,
+    ProgressStatus.PROCESSING,
+]
+"""
+Lists transient statutes of the enum :class:`ProgressStatus <ProgressStatus>`.
 """

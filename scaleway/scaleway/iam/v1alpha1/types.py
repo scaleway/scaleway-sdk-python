@@ -199,6 +199,7 @@ class PermissionSetScopeType(str, Enum, metaclass=StrEnumMeta):
     PROJECTS = "projects"
     ORGANIZATION = "organization"
     ACCOUNT_ROOT_USER = "account_root_user"
+    FOLDER = "folder"
 
     def __str__(self) -> str:
         return str(self.value)
@@ -352,6 +353,7 @@ class RuleSpecs:
 class ScimToken:
     id: str
     scim_id: str
+    srn: str
     created_at: Optional[datetime] = None
     expires_at: Optional[datetime] = None
 
@@ -2544,6 +2546,11 @@ class Saml:
 
 @dataclass
 class Scim:
+    srn: str
+    """
+    SRN of the SCIM configuration.
+    """
+
     id: str
     """
     ID of the SCIM configuration.

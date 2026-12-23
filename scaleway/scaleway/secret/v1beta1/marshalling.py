@@ -195,6 +195,12 @@ def unmarshal_Secret(data: Any) -> Secret:
     else:
         args["srn"] = None
 
+    field = data.get("organization_id", None)
+    if field is not None:
+        args["organization_id"] = field
+    else:
+        args["organization_id"] = None
+
     field = data.get("project_id", None)
     if field is not None:
         args["project_id"] = field
@@ -213,12 +219,6 @@ def unmarshal_Secret(data: Any) -> Secret:
     else:
         args["status"] = SecretStatus.UNKNOWN_STATUS
 
-    field = data.get("tags", None)
-    if field is not None:
-        args["tags"] = field
-    else:
-        args["tags"] = []
-
     field = data.get("created_at", None)
     if field is not None:
         args["created_at"] = parser.isoparse(field) if isinstance(field, str) else field
@@ -230,6 +230,12 @@ def unmarshal_Secret(data: Any) -> Secret:
         args["updated_at"] = parser.isoparse(field) if isinstance(field, str) else field
     else:
         args["updated_at"] = None
+
+    field = data.get("tags", None)
+    if field is not None:
+        args["tags"] = field
+    else:
+        args["tags"] = []
 
     field = data.get("version_count", None)
     if field is not None:

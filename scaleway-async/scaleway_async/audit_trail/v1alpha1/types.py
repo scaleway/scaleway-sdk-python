@@ -14,6 +14,10 @@ from scaleway_core.utils import (
     StrEnumMeta,
 )
 
+from ...resource.v1.types import (
+    ResourceType as ResourceV1ResourceType,
+)
+
 from ...std.types import (
     CountryCode as StdCountryCode,
 )
@@ -24,6 +28,8 @@ class Action(str, Enum, metaclass=StrEnumMeta):
     CREATE = "create"
     UPDATE = "update"
     DELETE = "delete"
+    ATTACH = "attach"
+    DETACH = "detach"
 
     def __str__(self) -> str:
         return str(self.value)
@@ -325,10 +331,14 @@ class ResourceType(str, Enum, metaclass=StrEnumMeta):
     WOFL_WORKFLOW_DEFINITION = "wofl_workflow_definition"
     WOFL_WORKFLOW_RUN = "wofl_workflow_run"
     WOFL_WORKFLOW_VERSION = "wofl_workflow_version"
-    KAFK_CLUSTER = "kafk_cluster"
     ANNOTATIONS_KEY = "annotations_key"
     ANNOTATIONS_VALUE = "annotations_value"
     ANNOTATIONS_BINDING = "annotations_binding"
+    SERVERLESS_JOBS_JOB_DEFINITION = "serverless_jobs_job_definition"
+    SERVERLESS_JOBS_JOB_RUN = "serverless_jobs_job_run"
+    SERVERLESS_JOBS_SECRET = "serverless_jobs_secret"
+    SERVERLESS_JOBS_TRIGGER = "serverless_jobs_trigger"
+    KAFKA_CLUSTER = "kafka_cluster"
 
     def __str__(self) -> str:
         return str(self.value)
@@ -365,6 +375,14 @@ class ServerlessFunctionsTriggerInfoInputType(str, Enum, metaclass=StrEnumMeta):
     UNKNOWN_INPUT_TYPE = "unknown_input_type"
     SCW_SQS = "scw_sqs"
     SCW_NATS = "scw_nats"
+
+    def __str__(self) -> str:
+        return str(self.value)
+
+
+class ServerlessJobsTriggerInfoSourceType(str, Enum, metaclass=StrEnumMeta):
+    UNKNOWN_SOURCE_TYPE = "unknown_source_type"
+    CRON = "cron"
 
     def __str__(self) -> str:
         return str(self.value)
@@ -534,7 +552,7 @@ class IpamIpInfo:
 
 
 @dataclass
-class KafkClusterInfo:
+class KafkaClusterInfo:
     version: str
     tags: list[str]
     endpoint: str
@@ -677,6 +695,27 @@ class ServerlessFunctionsTriggerInfo:
 
 
 @dataclass
+class ServerlessJobsJobDefinitionInfo:
+    pass
+
+
+@dataclass
+class ServerlessJobsJobRunInfo:
+    job_definition_id: str
+
+
+@dataclass
+class ServerlessJobsSecretInfo:
+    job_definition_id: str
+
+
+@dataclass
+class ServerlessJobsTriggerInfo:
+    job_definition_id: str
+    source_type: ServerlessJobsTriggerInfoSourceType
+
+
+@dataclass
 class VpcConnectorInfo:
     vpc_id: str
     target_vpc_id: str
@@ -748,6 +787,8 @@ class WoflWorkflowVersionInfo:
 class Resource:
     id: str
     type_: ResourceType
+    resource_type: ResourceV1ResourceType
+    resource_srn: str
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
     deleted_at: Optional[datetime] = None
@@ -883,13 +924,23 @@ class Resource:
 
     annotations_binding_info: Optional[AnnotationsBindingInfo] = None
 
+    serverless_jobs_job_definition_info: Optional[ServerlessJobsJobDefinitionInfo] = (
+        None
+    )
+
+    serverless_jobs_job_run_info: Optional[ServerlessJobsJobRunInfo] = None
+
+    serverless_jobs_secret_info: Optional[ServerlessJobsSecretInfo] = None
+
+    serverless_jobs_trigger_info: Optional[ServerlessJobsTriggerInfo] = None
+
+    kafka_cluster_info: Optional[KafkaClusterInfo] = None
+
     wofl_workflow_definition_info: Optional[WoflWorkflowDefinitionInfo] = None
 
     wofl_workflow_run_info: Optional[WoflWorkflowRunInfo] = None
 
     wofl_workflow_version_info: Optional[WoflWorkflowVersionInfo] = None
-
-    kafk_cluster_info: Optional[KafkClusterInfo] = None
 
 
 @dataclass

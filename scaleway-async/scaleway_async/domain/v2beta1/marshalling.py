@@ -13,6 +13,7 @@ from scaleway_core.utils import (
     resolve_one_of,
 )
 from .types import (
+    ContactCheckState,
     ContactEmailStatus,
     ContactLegalForm,
     ContactStatus,
@@ -42,6 +43,7 @@ from .types import (
     Host,
     SSLCertificate,
     Task,
+    CheckContactsCompatibilityResponseContactCheckFinding,
     CheckContactsCompatibilityResponseContactCheckResult,
     CheckContactsCompatibilityResponse,
     ClearDNSZoneRecordsResponse,
@@ -116,7 +118,9 @@ from .types import (
     ImportRawDNSZoneRequestBindSource,
     ImportRawDNSZoneRequest,
     RefreshDNSZoneRequest,
+    UpdateContactRequestQuestion,
     NewContact,
+    UpdateContactRequest,
     RegistrarApiBuyDomainsRequest,
     RegistrarApiCheckContactsCompatibilityRequest,
     RegistrarApiCreateContactRequest,
@@ -128,7 +132,6 @@ from .types import (
     RegistrarApiTradeDomainRequest,
     TransferInDomainRequestTransferRequest,
     RegistrarApiTransferInDomainRequest,
-    UpdateContactRequestQuestion,
     RegistrarApiUpdateContactRequest,
     RegistrarApiUpdateDomainHostRequest,
     RegistrarApiUpdateDomainRequest,
@@ -403,6 +406,18 @@ def unmarshal_Contact(data: Any) -> Contact:
     else:
         args["id"] = None
 
+    field = data.get("organization_id", None)
+    if field is not None:
+        args["organization_id"] = field
+    else:
+        args["organization_id"] = None
+
+    field = data.get("project_id", None)
+    if field is not None:
+        args["project_id"] = field
+    else:
+        args["project_id"] = None
+
     field = data.get("legal_form", None)
     if field is not None:
         args["legal_form"] = field
@@ -517,12 +532,6 @@ def unmarshal_Contact(data: Any) -> Contact:
     else:
         args["email_status"] = ContactEmailStatus.EMAIL_STATUS_UNKNOWN
 
-    field = data.get("state", None)
-    if field is not None:
-        args["state"] = field
-    else:
-        args["state"] = None
-
     field = data.get("extension_fr", None)
     if field is not None:
         args["extension_fr"] = unmarshal_ContactExtensionFR(field)
@@ -535,11 +544,11 @@ def unmarshal_Contact(data: Any) -> Contact:
     else:
         args["extension_eu"] = None
 
-    field = data.get("extension_nl", None)
+    field = data.get("state", None)
     if field is not None:
-        args["extension_nl"] = unmarshal_ContactExtensionNL(field)
+        args["state"] = field
     else:
-        args["extension_nl"] = None
+        args["state"] = None
 
     field = data.get("status", None)
     if field is not None:
@@ -552,6 +561,12 @@ def unmarshal_Contact(data: Any) -> Contact:
         args["srn"] = field
     else:
         args["srn"] = None
+
+    field = data.get("extension_nl", None)
+    if field is not None:
+        args["extension_nl"] = unmarshal_ContactExtensionNL(field)
+    else:
+        args["extension_nl"] = None
 
     field = data.get("extension_it", None)
     if field is not None:
@@ -826,6 +841,49 @@ def unmarshal_Task(data: Any) -> Task:
     return Task(**args)
 
 
+def unmarshal_CheckContactsCompatibilityResponseContactCheckFinding(
+    data: Any,
+) -> CheckContactsCompatibilityResponseContactCheckFinding:
+    if not isinstance(data, dict):
+        raise TypeError(
+            "Unmarshalling the type 'CheckContactsCompatibilityResponseContactCheckFinding' failed as data isn't a dictionary."
+        )
+
+    args: dict[str, Any] = {}
+
+    field = data.get("rule", None)
+    if field is not None:
+        args["rule"] = field
+    else:
+        args["rule"] = None
+
+    field = data.get("tld", None)
+    if field is not None:
+        args["tld"] = field
+    else:
+        args["tld"] = None
+
+    field = data.get("state", None)
+    if field is not None:
+        args["state"] = field
+    else:
+        args["state"] = ContactCheckState.UNKNOWN_CONTACT_CHECK_STATE
+
+    field = data.get("missing_field", None)
+    if field is not None:
+        args["missing_field"] = field
+    else:
+        args["missing_field"] = None
+
+    field = data.get("help_message", None)
+    if field is not None:
+        args["help_message"] = field
+    else:
+        args["help_message"] = None
+
+    return CheckContactsCompatibilityResponseContactCheckFinding(**args)
+
+
 def unmarshal_CheckContactsCompatibilityResponseContactCheckResult(
     data: Any,
 ) -> CheckContactsCompatibilityResponseContactCheckResult:
@@ -840,7 +898,26 @@ def unmarshal_CheckContactsCompatibilityResponseContactCheckResult(
     if field is not None:
         args["compatible"] = field
     else:
-        args["compatible"] = None
+        args["compatible"] = False
+
+    field = data.get("state", None)
+    if field is not None:
+        args["state"] = field
+    else:
+        args["state"] = ContactCheckState.UNKNOWN_CONTACT_CHECK_STATE
+
+    field = data.get("findings", None)
+    if field is not None:
+        args["findings"] = (
+            [
+                unmarshal_CheckContactsCompatibilityResponseContactCheckFinding(v)
+                for v in field
+            ]
+            if field is not None
+            else None
+        )
+    else:
+        args["findings"] = []
 
     field = data.get("error_message", None)
     if field is not None:
@@ -1904,6 +1981,22 @@ def unmarshal_ContactRoles(data: Any) -> ContactRoles:
         )
     else:
         args["roles"] = {}
+
+    field = data.get("domains_count", None)
+    if field is not None:
+        args["domains_count"] = field
+    else:
+        args["domains_count"] = 0
+
+    field = data.get("compatibility_states", None)
+    if field is not None:
+        args["compatibility_states"] = (
+            {key: ContactCheckState(value) for key, value in field.items()}
+            if field is not None
+            else None
+        )
+    else:
+        args["compatibility_states"] = {}
 
     field = data.get("contact", None)
     if field is not None:
@@ -3138,6 +3231,21 @@ def marshal_ContactQuestion(
     return output
 
 
+def marshal_UpdateContactRequestQuestion(
+    request: UpdateContactRequestQuestion,
+    defaults: ProfileDefaults,
+) -> dict[str, Any]:
+    output: dict[str, Any] = {}
+
+    if request.question is not None:
+        output["question"] = request.question
+
+    if request.answer is not None:
+        output["answer"] = request.answer
+
+    return output
+
+
 def marshal_NewContact(
     request: NewContact,
     defaults: ProfileDefaults,
@@ -3229,6 +3337,89 @@ def marshal_NewContact(
     return output
 
 
+def marshal_UpdateContactRequest(
+    request: UpdateContactRequest,
+    defaults: ProfileDefaults,
+) -> dict[str, Any]:
+    output: dict[str, Any] = {}
+
+    if request.contact_id is not None:
+        output["contact_id"] = request.contact_id
+
+    if request.email is not None:
+        output["email"] = request.email
+
+    if request.email_alt is not None:
+        output["email_alt"] = request.email_alt
+
+    if request.phone_number is not None:
+        output["phone_number"] = request.phone_number
+
+    if request.fax_number is not None:
+        output["fax_number"] = request.fax_number
+
+    if request.address_line_1 is not None:
+        output["address_line_1"] = request.address_line_1
+
+    if request.address_line_2 is not None:
+        output["address_line_2"] = request.address_line_2
+
+    if request.zip is not None:
+        output["zip"] = request.zip
+
+    if request.city is not None:
+        output["city"] = request.city
+
+    if request.country is not None:
+        output["country"] = request.country
+
+    if request.lang is not None:
+        output["lang"] = request.lang
+
+    if request.vat_identification_code is not None:
+        output["vat_identification_code"] = request.vat_identification_code
+
+    if request.company_identification_code is not None:
+        output["company_identification_code"] = request.company_identification_code
+
+    if request.resale is not None:
+        output["resale"] = request.resale
+
+    if request.extension_fr is not None:
+        output["extension_fr"] = marshal_ContactExtensionFR(
+            request.extension_fr, defaults
+        )
+
+    if request.extension_eu is not None:
+        output["extension_eu"] = marshal_ContactExtensionEU(
+            request.extension_eu, defaults
+        )
+
+    if request.extension_nl is not None:
+        output["extension_nl"] = marshal_ContactExtensionNL(
+            request.extension_nl, defaults
+        )
+
+    if request.extension_it is not None:
+        output["extension_it"] = marshal_ContactExtensionIT(
+            request.extension_it, defaults
+        )
+
+    if request.whois_opt_in is not None:
+        output["whois_opt_in"] = request.whois_opt_in
+
+    if request.state is not None:
+        output["state"] = request.state
+
+    if request.questions is not None:
+        output["questions"] = [
+            marshal_UpdateContactRequestQuestion(item, defaults)
+            for item in request.questions
+        ]
+
+    return output
+
+
 def marshal_RegistrarApiBuyDomainsRequest(
     request: RegistrarApiBuyDomainsRequest,
     defaults: ProfileDefaults,
@@ -3246,6 +3437,11 @@ def marshal_RegistrarApiBuyDomainsRequest(
                     param="owner_contact",
                     value=request.owner_contact,
                     marshal_func=marshal_NewContact,
+                ),
+                OneOfPossibility(
+                    param="owner_contact_update",
+                    value=request.owner_contact_update,
+                    marshal_func=marshal_UpdateContactRequest,
                 ),
             ]
         ),
@@ -3704,21 +3900,6 @@ def marshal_RegistrarApiTransferInDomainRequest(
         output["project_id"] = request.project_id
     else:
         output["project_id"] = defaults.default_project_id
-
-    return output
-
-
-def marshal_UpdateContactRequestQuestion(
-    request: UpdateContactRequestQuestion,
-    defaults: ProfileDefaults,
-) -> dict[str, Any]:
-    output: dict[str, Any] = {}
-
-    if request.question is not None:
-        output["question"] = request.question
-
-    if request.answer is not None:
-        output["answer"] = request.answer
 
     return output
 

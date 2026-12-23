@@ -5,6 +5,7 @@ from .types import ObsExporterInfoDestinationType
 from .types import ResourceType
 from .types import SearchResourcesRequestOrderBy
 from .types import BrmServerInfo
+from .types import IamSSHKeyInfo
 from .types import ObsDatasourceInfo
 from .types import ObsExporterInfo
 from .types import ServerlessContainersContainerInfo
@@ -24,6 +25,7 @@ __all__ = [
     "ResourceType",
     "SearchResourcesRequestOrderBy",
     "BrmServerInfo",
+    "IamSSHKeyInfo",
     "ObsDatasourceInfo",
     "ObsExporterInfo",
     "ServerlessContainersContainerInfo",

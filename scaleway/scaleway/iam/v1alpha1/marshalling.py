@@ -192,6 +192,12 @@ def unmarshal_ScimToken(data: Any) -> ScimToken:
     else:
         args["scim_id"] = None
 
+    field = data.get("srn", None)
+    if field is not None:
+        args["srn"] = field
+    else:
+        args["srn"] = None
+
     field = data.get("created_at", None)
     if field is not None:
         args["created_at"] = parser.isoparse(field) if isinstance(field, str) else field
@@ -1979,6 +1985,12 @@ def unmarshal_Scim(data: Any) -> Scim:
         )
 
     args: dict[str, Any] = {}
+
+    field = data.get("srn", None)
+    if field is not None:
+        args["srn"] = field
+    else:
+        args["srn"] = None
 
     field = data.get("id", None)
     if field is not None:
