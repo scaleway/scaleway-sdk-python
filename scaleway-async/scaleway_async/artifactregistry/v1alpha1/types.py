@@ -178,11 +178,6 @@ class Namespace:
     Namespace status.
     """
 
-    kms_key_id: str
-    """
-    The KMS Key ID used to encrypt the data.
-    """
-
     region: ScwRegion
     """
     Region.
@@ -213,6 +208,11 @@ class Namespace:
     Date and time of last update.
     """
 
+    kms_key_id: Optional[str] = None
+    """
+    The KMS Key ID used to encrypt the data.
+    """
+
 
 @dataclass
 class Registry:
@@ -234,11 +234,6 @@ class Registry:
     status: RegistryStatus
     """
     Registry status.
-    """
-
-    default_kms_key_id: str
-    """
-    The KMS Key ID used by the namespaces to encrypt the data.
     """
 
     hostname: str
@@ -279,6 +274,11 @@ class Registry:
     updated_at: Optional[datetime] = None
     """
     Date and time of last update.
+    """
+
+    default_kms_key_id: Optional[str] = None
+    """
+    The KMS Key ID used by the namespaces to encrypt the data.
     """
 
 
