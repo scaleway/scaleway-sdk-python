@@ -129,12 +129,6 @@ def unmarshal_Namespace(data: Any) -> Namespace:
     else:
         args["status"] = NamespaceStatus.UNKNOWN_STATUS
 
-    field = data.get("kms_key_id", None)
-    if field is not None:
-        args["kms_key_id"] = field
-    else:
-        args["kms_key_id"] = None
-
     field = data.get("region", None)
     if field is not None:
         args["region"] = field
@@ -171,6 +165,12 @@ def unmarshal_Namespace(data: Any) -> Namespace:
     else:
         args["updated_at"] = None
 
+    field = data.get("kms_key_id", None)
+    if field is not None:
+        args["kms_key_id"] = field
+    else:
+        args["kms_key_id"] = None
+
     return Namespace(**args)
 
 
@@ -206,6 +206,18 @@ def unmarshal_Registry(data: Any) -> Registry:
     else:
         args["status"] = RegistryStatus.UNKNOWN_STATUS
 
+    field = data.get("hostname", None)
+    if field is not None:
+        args["hostname"] = field
+    else:
+        args["hostname"] = None
+
+    field = data.get("region", None)
+    if field is not None:
+        args["region"] = field
+    else:
+        args["region"] = None
+
     field = data.get("created_at", None)
     if field is not None:
         args["created_at"] = parser.isoparse(field) if isinstance(field, str) else field
@@ -223,18 +235,6 @@ def unmarshal_Registry(data: Any) -> Registry:
         args["default_kms_key_id"] = field
     else:
         args["default_kms_key_id"] = None
-
-    field = data.get("hostname", None)
-    if field is not None:
-        args["hostname"] = field
-    else:
-        args["hostname"] = None
-
-    field = data.get("region", None)
-    if field is not None:
-        args["region"] = field
-    else:
-        args["region"] = None
 
     field = data.get("srn", None)
     if field is not None:
