@@ -900,6 +900,12 @@ def unmarshal_Grafana(data: Any) -> Grafana:
     else:
         args["project_id"] = None
 
+    field = data.get("grafana_org_id", None)
+    if field is not None:
+        args["grafana_org_id"] = field
+    else:
+        args["grafana_org_id"] = 0
+
     field = data.get("srn", None)
     if field is not None:
         args["srn"] = field
@@ -1242,7 +1248,13 @@ def unmarshal_Product(data: Any) -> Product:
     if field is not None:
         args["resource_types"] = field
     else:
-        args["resource_types"] = None
+        args["resource_types"] = []
+
+    field = data.get("available_metrics", None)
+    if field is not None:
+        args["available_metrics"] = field
+    else:
+        args["available_metrics"] = []
 
     return Product(**args)
 
@@ -1261,13 +1273,13 @@ def unmarshal_ListProductsResponse(data: Any) -> ListProductsResponse:
             [unmarshal_Product(v) for v in field] if field is not None else None
         )
     else:
-        args["products_list"] = None
+        args["products_list"] = []
 
     field = data.get("total_count", None)
     if field is not None:
         args["total_count"] = field
     else:
-        args["total_count"] = None
+        args["total_count"] = 0
 
     return ListProductsResponse(**args)
 

@@ -162,6 +162,14 @@ class ListCertificatesRequestOrderBy(str, Enum, metaclass=StrEnumMeta):
         return str(self.value)
 
 
+class ListFailoverGroupsRequestOrderBy(str, Enum, metaclass=StrEnumMeta):
+    CREATED_AT_ASC = "created_at_asc"
+    CREATED_AT_DESC = "created_at_desc"
+
+    def __str__(self) -> str:
+        return str(self.value)
+
+
 class ListFrontendsRequestOrderBy(str, Enum, metaclass=StrEnumMeta):
     CREATED_AT_ASC = "created_at_asc"
     CREATED_AT_DESC = "created_at_desc"
@@ -1040,6 +1048,24 @@ class Frontend:
 
 
 @dataclass
+class LbPeer:
+    lb_id: str
+    """
+    ID of the Load Balancer.
+    """
+
+    lb_zone: str
+    """
+    Availability Zone of the Load Balancer.
+    """
+
+    active: bool
+    """
+    Specifies if the Load Balancer is currently bearing the ip of the group.
+    """
+
+
+@dataclass
 class PrivateNetworkDHCPConfig:
     ip_id: Optional[str] = None
 
@@ -1180,6 +1206,19 @@ class Acl:
     updated_at: Optional[datetime] = None
     """
     Date on which the ACL was last updated.
+    """
+
+
+@dataclass
+class FailoverGroup:
+    ipam_id: str
+    """
+    ID of the ipam which can be moved between the load balancers for failover.
+    """
+
+    lbs: list[LbPeer]
+    """
+    List of Load Balancers that are part of the group in which the ipam can move.
     """
 
 
@@ -1830,7 +1869,7 @@ class DeleteLbRequest:
 
     release_ip: bool
     """
-    Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers.
+    Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers. This flag only works for Flexible IPs; IPAM IPs are only detached regardless.
     """
 
     region: Optional[ScwRegion] = None
@@ -2203,6 +2242,12 @@ class ListCertificatesResponse:
     """
     The total number of objects.
     """
+
+
+@dataclass
+class ListFailoverGroupsResponse:
+    failover_groups: list[FailoverGroup]
+    total_count: int
 
 
 @dataclass
@@ -3562,7 +3607,7 @@ class ZonedApiDeleteLbRequest:
 
     release_ip: bool
     """
-    Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers.
+    Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers. This flag only works for Flexible IPs; IPAM IPs are only detached regardless.
     """
 
     zone: Optional[ScwZone] = None
@@ -3878,6 +3923,46 @@ class ZonedApiListCertificatesRequest:
 
 
 @dataclass
+class ZonedApiListFailoverGroupsRequest:
+    zone: Optional[ScwZone] = None
+    """
+    Zone to target. If none is passed will use default zone from the config.
+    """
+
+    order_by: Optional[ListFailoverGroupsRequestOrderBy] = (
+        ListFailoverGroupsRequestOrderBy.CREATED_AT_ASC
+    )
+    """
+    Sort order of failover groups in the response.
+    """
+
+    page: Optional[int] = 0
+    """
+    The page number to return, from the paginated results.
+    """
+
+    page_size: Optional[int] = 0
+    """
+    Number of groups to return.
+    """
+
+    project_id: Optional[str] = None
+    """
+    Scaleway Project ID to filter for.
+    """
+
+    lb_id: Optional[str] = None
+    """
+    Load Balancer ID to filter for.
+    """
+
+    ipam_id: Optional[str] = None
+    """
+    Ipam ID to filter for.
+    """
+
+
+@dataclass
 class ZonedApiListFrontendsRequest:
     lb_id: str
     """
@@ -4136,6 +4221,24 @@ class ZonedApiMigrateLbRequest:
     type_: str
     """
     Load Balancer type to migrate to (use the List all Load Balancer offer types endpoint to get a list of available offer types).
+    """
+
+    zone: Optional[ScwZone] = None
+    """
+    Zone to target. If none is passed will use default zone from the config.
+    """
+
+
+@dataclass
+class ZonedApiMoveRegionalIpamIPRequest:
+    lb_id: str
+    """
+    Load Balancer ID.
+    """
+
+    ipam_id: str
+    """
+    Ipam ID.
     """
 
     zone: Optional[ScwZone] = None

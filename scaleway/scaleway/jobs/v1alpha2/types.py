@@ -301,6 +301,11 @@ class JobDefinition:
     Retry behaviour in case of job failure.
     """
 
+    private_network_id: Optional[str] = None
+    """
+    When connected to a Private Network, the job runs can access other Scaleway resources in this Private Network.
+    """
+
 
 @dataclass
 class Resource:
@@ -413,6 +418,11 @@ class JobRun:
     attempts: Optional[int] = 0
     """
     Number of run attempts.
+    """
+
+    private_network_id: Optional[str] = None
+    """
+    ID of the Private Network the job run was connected to, copied from the job definition when the run started.
     """
 
 
@@ -567,6 +577,11 @@ Environment variables and secrets can be included, and will be expanded before t
     retry_policy: Optional[RetryPolicy] = None
     """
     Retry policy upon a job failure.
+    """
+
+    private_network_id: Optional[str] = None
+    """
+    The Private Network must belong to the same Project and region as the job.
     """
 
 
@@ -987,6 +1002,11 @@ Environment variables and secrets can be included, and will be expanded before t
     retry_policy: Optional[UpdateJobDefinitionRequestUpdateRetryPolicy] = None
     """
     Retry policy upon a job failure.
+    """
+
+    private_network_id: Optional[str] = None
+    """
+    The Private Network must belong to the same Project and region as the job. Set to an empty string to disconnect the job.
     """
 
 

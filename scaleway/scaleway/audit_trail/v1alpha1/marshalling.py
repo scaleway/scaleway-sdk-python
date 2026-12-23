@@ -58,7 +58,7 @@ from .types import (
     InstancePrivateNetworkInterfaceInfo,
     InstanceServerInfo,
     IpamIpInfo,
-    KafkClusterInfo,
+    KafkaClusterInfo,
     KeyManagerKeyInfo,
     KubernetesACLInfo,
     KubernetesClusterInfo,
@@ -84,6 +84,10 @@ from .types import (
     ServerlessFunctionsFunctionInfo,
     ServerlessFunctionsNamespaceInfo,
     ServerlessFunctionsTriggerInfo,
+    ServerlessJobsJobDefinitionInfo,
+    ServerlessJobsJobRunInfo,
+    ServerlessJobsSecretInfo,
+    ServerlessJobsTriggerInfo,
     VpcConnectorInfo,
     VpcGwGatewayInfo,
     VpcGwGatewayNetworkInfo,
@@ -1027,10 +1031,10 @@ def unmarshal_IpamIpInfo(data: Any) -> IpamIpInfo:
     return IpamIpInfo(**args)
 
 
-def unmarshal_KafkClusterInfo(data: Any) -> KafkClusterInfo:
+def unmarshal_KafkaClusterInfo(data: Any) -> KafkaClusterInfo:
     if not isinstance(data, dict):
         raise TypeError(
-            "Unmarshalling the type 'KafkClusterInfo' failed as data isn't a dictionary."
+            "Unmarshalling the type 'KafkaClusterInfo' failed as data isn't a dictionary."
         )
 
     args: dict[str, Any] = {}
@@ -1059,7 +1063,7 @@ def unmarshal_KafkClusterInfo(data: Any) -> KafkClusterInfo:
     else:
         args["pn_id"] = None
 
-    return KafkClusterInfo(**args)
+    return KafkaClusterInfo(**args)
 
 
 def unmarshal_KeyManagerKeyInfo(data: Any) -> KeyManagerKeyInfo:
@@ -1533,6 +1537,76 @@ def unmarshal_ServerlessFunctionsTriggerInfo(
     return ServerlessFunctionsTriggerInfo(**args)
 
 
+def unmarshal_ServerlessJobsJobDefinitionInfo(
+    data: Any,
+) -> ServerlessJobsJobDefinitionInfo:
+    if not isinstance(data, dict):
+        raise TypeError(
+            "Unmarshalling the type 'ServerlessJobsJobDefinitionInfo' failed as data isn't a dictionary."
+        )
+
+    args: dict[str, Any] = {}
+
+    return ServerlessJobsJobDefinitionInfo(**args)
+
+
+def unmarshal_ServerlessJobsJobRunInfo(data: Any) -> ServerlessJobsJobRunInfo:
+    if not isinstance(data, dict):
+        raise TypeError(
+            "Unmarshalling the type 'ServerlessJobsJobRunInfo' failed as data isn't a dictionary."
+        )
+
+    args: dict[str, Any] = {}
+
+    field = data.get("job_definition_id", None)
+    if field is not None:
+        args["job_definition_id"] = field
+    else:
+        args["job_definition_id"] = None
+
+    return ServerlessJobsJobRunInfo(**args)
+
+
+def unmarshal_ServerlessJobsSecretInfo(data: Any) -> ServerlessJobsSecretInfo:
+    if not isinstance(data, dict):
+        raise TypeError(
+            "Unmarshalling the type 'ServerlessJobsSecretInfo' failed as data isn't a dictionary."
+        )
+
+    args: dict[str, Any] = {}
+
+    field = data.get("job_definition_id", None)
+    if field is not None:
+        args["job_definition_id"] = field
+    else:
+        args["job_definition_id"] = None
+
+    return ServerlessJobsSecretInfo(**args)
+
+
+def unmarshal_ServerlessJobsTriggerInfo(data: Any) -> ServerlessJobsTriggerInfo:
+    if not isinstance(data, dict):
+        raise TypeError(
+            "Unmarshalling the type 'ServerlessJobsTriggerInfo' failed as data isn't a dictionary."
+        )
+
+    args: dict[str, Any] = {}
+
+    field = data.get("job_definition_id", None)
+    if field is not None:
+        args["job_definition_id"] = field
+    else:
+        args["job_definition_id"] = None
+
+    field = data.get("source_type", None)
+    if field is not None:
+        args["source_type"] = field
+    else:
+        args["source_type"] = None
+
+    return ServerlessJobsTriggerInfo(**args)
+
+
 def unmarshal_VpcConnectorInfo(data: Any) -> VpcConnectorInfo:
     if not isinstance(data, dict):
         raise TypeError(
@@ -1847,6 +1921,18 @@ def unmarshal_Resource(data: Any) -> Resource:
         args["type_"] = field
     else:
         args["type_"] = None
+
+    field = data.get("resource_type", None)
+    if field is not None:
+        args["resource_type"] = field
+    else:
+        args["resource_type"] = None
+
+    field = data.get("resource_srn", None)
+    if field is not None:
+        args["resource_srn"] = field
+    else:
+        args["resource_srn"] = None
 
     field = data.get("created_at", None)
     if field is not None:
@@ -2288,6 +2374,40 @@ def unmarshal_Resource(data: Any) -> Resource:
     else:
         args["annotations_binding_info"] = None
 
+    field = data.get("serverless_jobs_job_definition_info", None)
+    if field is not None:
+        args["serverless_jobs_job_definition_info"] = (
+            unmarshal_ServerlessJobsJobDefinitionInfo(field)
+        )
+    else:
+        args["serverless_jobs_job_definition_info"] = None
+
+    field = data.get("serverless_jobs_job_run_info", None)
+    if field is not None:
+        args["serverless_jobs_job_run_info"] = unmarshal_ServerlessJobsJobRunInfo(field)
+    else:
+        args["serverless_jobs_job_run_info"] = None
+
+    field = data.get("serverless_jobs_secret_info", None)
+    if field is not None:
+        args["serverless_jobs_secret_info"] = unmarshal_ServerlessJobsSecretInfo(field)
+    else:
+        args["serverless_jobs_secret_info"] = None
+
+    field = data.get("serverless_jobs_trigger_info", None)
+    if field is not None:
+        args["serverless_jobs_trigger_info"] = unmarshal_ServerlessJobsTriggerInfo(
+            field
+        )
+    else:
+        args["serverless_jobs_trigger_info"] = None
+
+    field = data.get("kafka_cluster_info", None)
+    if field is not None:
+        args["kafka_cluster_info"] = unmarshal_KafkaClusterInfo(field)
+    else:
+        args["kafka_cluster_info"] = None
+
     field = data.get("wofl_workflow_definition_info", None)
     if field is not None:
         args["wofl_workflow_definition_info"] = unmarshal_WoflWorkflowDefinitionInfo(
@@ -2307,12 +2427,6 @@ def unmarshal_Resource(data: Any) -> Resource:
         args["wofl_workflow_version_info"] = unmarshal_WoflWorkflowVersionInfo(field)
     else:
         args["wofl_workflow_version_info"] = None
-
-    field = data.get("kafk_cluster_info", None)
-    if field is not None:
-        args["kafk_cluster_info"] = unmarshal_KafkClusterInfo(field)
-    else:
-        args["kafk_cluster_info"] = None
 
     return Resource(**args)
 

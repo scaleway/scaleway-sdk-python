@@ -36,12 +36,12 @@ class Client(Profile):
 
         if not is_access_key(self.access_key):
             raise ValueError(
-                f"Invalid access key format '{self.access_key}', expected SCWXXXXXXXXXXXXXXXXX format. See https://www.scaleway.com/docs/console/my-project/how-to/generate-api-key"
+                "Invalid access key format, expected SCWXXXXXXXXXXXXXXXXX format. See https://www.scaleway.com/docs/console/my-project/how-to/generate-api-key"
             )
 
         if not is_secret_key(self.secret_key):
             raise ValueError(
-                f"Invalid secret key format '{self.secret_key}', expected a UUID: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx. See https://www.scaleway.com/docs/console/my-project/how-to/generate-api-key"
+                "Invalid secret key format, expected a UUID: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx. See https://www.scaleway.com/docs/console/my-project/how-to/generate-api-key"
             )
 
         return True

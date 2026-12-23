@@ -88,6 +88,7 @@ from .content import (
     BACKUP_TRANSIENT_STATUSES,
     DOMAIN_TRANSIENT_STATUSES,
     HOSTING_TRANSIENT_STATUSES,
+    PROGRESS_TRANSIENT_STATUSES,
 )
 from .marshalling import (
     unmarshal_Backup,
@@ -470,6 +471,46 @@ class WebhostingV1BackupAPI(API):
 
         self._throw_on_error(res)
         return unmarshal_Progress(res.json())
+
+    def wait_for_progress(
+        self,
+        *,
+        hosting_id: str,
+        progress_id: str,
+        region: Optional[ScwRegion] = None,
+        options: Optional[WaitForOptions[Progress, bool]] = None,
+    ) -> Progress:
+        """
+        Retrieve detailed information about a specific progress by its ID.
+        :param hosting_id: ID of the hosting associated with the progress.
+        :param progress_id: ID of the progress to retrieve.
+        :param region: Region to target. If none is passed will use default region from the config.
+        :return: :class:`Progress <Progress>`
+
+        Usage:
+        ::
+
+            result = api.get_progress(
+                hosting_id="example",
+                progress_id="example",
+            )
+        """
+
+        if not options:
+            options = WaitForOptions()
+
+        if not options.stop:
+            options.stop = lambda res: res.status not in PROGRESS_TRANSIENT_STATUSES
+
+        return wait_for_resource(
+            fetcher=self.get_progress,
+            options=options,
+            args={
+                "hosting_id": hosting_id,
+                "progress_id": progress_id,
+                "region": region,
+            },
+        )
 
     def list_recent_progresses(
         self,

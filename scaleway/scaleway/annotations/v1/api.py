@@ -13,9 +13,6 @@ from .types import (
     CreateBindingRequest,
     CreateKeyRequest,
     CreateValueRequest,
-    DeleteAllBindingsMatchingSRNResponse,
-    DeleteAllBindingsMatchingValueResponse,
-    DeleteAllValuesMatchingKeyResponse,
     Key,
     ListAllKeysAndValuesResponse,
     ListBindingsResponse,
@@ -29,9 +26,6 @@ from .marshalling import (
     unmarshal_Binding,
     unmarshal_Key,
     unmarshal_Value,
-    unmarshal_DeleteAllBindingsMatchingSRNResponse,
-    unmarshal_DeleteAllBindingsMatchingValueResponse,
-    unmarshal_DeleteAllValuesMatchingKeyResponse,
     unmarshal_ListAllKeysAndValuesResponse,
     unmarshal_ListBindingsResponse,
     unmarshal_ListKeysResponse,
@@ -450,36 +444,6 @@ class AnnotationsV1API(API):
 
         self._throw_on_error(res)
 
-    def delete_all_values_matching_key(
-        self,
-        *,
-        key_id: str,
-    ) -> DeleteAllValuesMatchingKeyResponse:
-        """
-        (Deprecated) Delete ALL values associated with a key. Fails if any of these values are currently bound to any resource.
-        :param key_id: ID of the key for which to delete all values.
-        :return: :class:`DeleteAllValuesMatchingKeyResponse <DeleteAllValuesMatchingKeyResponse>`
-        :deprecated
-
-        Usage:
-        ::
-
-            result = api.delete_all_values_matching_key(
-                key_id="example",
-            )
-        """
-
-        res = self._request(
-            "DELETE",
-            "/annotations/v1/values/delete-all-matching-key",
-            params={
-                "key_id": key_id,
-            },
-        )
-
-        self._throw_on_error(res)
-        return unmarshal_DeleteAllValuesMatchingKeyResponse(res.json())
-
     def list_all_keys_and_values(
         self,
         *,
@@ -646,67 +610,3 @@ class AnnotationsV1API(API):
         )
 
         self._throw_on_error(res)
-
-    def delete_all_bindings_matching_value(
-        self,
-        *,
-        value_id: str,
-    ) -> DeleteAllBindingsMatchingValueResponse:
-        """
-        (Deprecated) Delete ALL bindings associated with a value.
-        :param value_id: ID of the value for which all bindings should be deleted.
-        :return: :class:`DeleteAllBindingsMatchingValueResponse <DeleteAllBindingsMatchingValueResponse>`
-        :deprecated
-
-        Usage:
-        ::
-
-            result = api.delete_all_bindings_matching_value(
-                value_id="example",
-            )
-        """
-
-        res = self._request(
-            "DELETE",
-            "/annotations/v1/bindings/delete-all-matching-value",
-            params={
-                "value_id": value_id,
-            },
-        )
-
-        self._throw_on_error(res)
-        return unmarshal_DeleteAllBindingsMatchingValueResponse(res.json())
-
-    def delete_all_bindings_matching_srn(
-        self,
-        *,
-        target_srn: str,
-        organization_id: Optional[str] = None,
-    ) -> DeleteAllBindingsMatchingSRNResponse:
-        """
-        (Deprecated) Delete ALL bindings associated with a Scaleway Resource Name.
-        :param target_srn: SRN of the resource for which all bindings should be deleted.
-        :param organization_id: ID of the organization.
-        :return: :class:`DeleteAllBindingsMatchingSRNResponse <DeleteAllBindingsMatchingSRNResponse>`
-        :deprecated
-
-        Usage:
-        ::
-
-            result = api.delete_all_bindings_matching_srn(
-                target_srn="example",
-            )
-        """
-
-        res = self._request(
-            "DELETE",
-            "/annotations/v1/bindings/delete-all-matching-srn",
-            params={
-                "organization_id": organization_id
-                or self.client.default_organization_id,
-                "target_srn": target_srn,
-            },
-        )
-
-        self._throw_on_error(res)
-        return unmarshal_DeleteAllBindingsMatchingSRNResponse(res.json())

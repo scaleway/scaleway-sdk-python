@@ -16,8 +16,10 @@ from .types import ListWebhookEventsRequestOrderBy
 from .types import ListWebhooksRequestOrderBy
 from .types import OfferName
 from .types import PoolStatus
+from .content import POOL_TRANSIENT_STATUSES
 from .types import ProjectSettingsPeriodicReportFrequency
 from .types import WebhookEventStatus
+from .content import WEBHOOK_EVENT_TRANSIENT_STATUSES
 from .types import WebhookEventType
 from .types import DomainRecordsDKIM
 from .types import DomainRecordsDMARC
@@ -106,8 +108,10 @@ __all__ = [
     "ListWebhooksRequestOrderBy",
     "OfferName",
     "PoolStatus",
+    "POOL_TRANSIENT_STATUSES",
     "ProjectSettingsPeriodicReportFrequency",
     "WebhookEventStatus",
+    "WEBHOOK_EVENT_TRANSIENT_STATUSES",
     "WebhookEventType",
     "DomainRecordsDKIM",
     "DomainRecordsDMARC",

@@ -127,7 +127,6 @@ class PlacementGroupPolicyType(str, Enum, metaclass=StrEnumMeta):
     UNKNOWN_POLICY_TYPE = "unknown_policy_type"
     LOW_LATENCY = "low_latency"
     MAX_AVAILABILITY = "max_availability"
-    MAX_AVAILABILITY_ENFORCED = "max_availability_enforced"
 
     def __str__(self) -> str:
         return str(self.value)
@@ -853,12 +852,7 @@ class PlacementGroup:
 
 With `low_latency`, the members are allocated as close to each other as possible.
 
-With `max_availability` or `max_availability_enforced`, the members are spread across different physical hosts to maximize availability.
-The difference between `max_availability` and `max_availability_enforced` is the behavior when the policy cannot be satisfied:
-
-- with `max_availability`, the member is allowed to start on a physical node that already holds another member;
-
-- with `max_availability_enforced`, the member will fail to start after a short amount of time.
+With `max_availability`, the members are spread across different physical hosts to maximize availability.
     """
 
     policy_respected: bool
@@ -1390,6 +1384,12 @@ class Volume:
 class ServerFilesystem:
     id: str
     status: ServerFilesystemStatus
+
+
+@dataclass
+class ServerMaintenanceInfo:
+    description: str
+    planned_start_at: Optional[datetime] = None
 
 
 @dataclass
@@ -2572,13 +2572,24 @@ class ListSecurityGroupsResponse:
 @dataclass
 class ListServerCompatibleTypesRequest:
     server_id: str
+    """
+    ID of the server.
+    """
+
     zone: Optional[ScwZone] = None
     """
     Zone to target. If none is passed will use default zone from the config.
     """
 
     page_token: Optional[str] = None
-    page_size: Optional[int] = None
+    """
+    Token for pagination.
+    """
+
+    page_size: Optional[int] = 0
+    """
+    Number of server types to return per page.
+    """
 
 
 @dataclass
@@ -3213,6 +3224,11 @@ class Server:
     runtime_info: Optional[ServerRuntimeInfo] = None
     """
     Runtime information of this server, only available only when it is running.
+    """
+
+    maintenance_info: Optional[ServerMaintenanceInfo] = None
+    """
+    Maintenance information of this server, only available when there is a planned maintenance on this server.
     """
 
 

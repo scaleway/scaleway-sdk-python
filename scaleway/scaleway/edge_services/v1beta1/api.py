@@ -965,7 +965,7 @@ class EdgeServicesV1Beta1API(API):
         :param backend_stage_id: Backend stage ID the DNS stage will be linked to.
         One-Of ('next'): at most one of 'tls_stage_id', 'cache_stage_id', 'backend_stage_id' could be set.
         :param pipeline_id: Pipeline ID the DNS stage belongs to.
-        :param wildcard_domain: Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work).
+        :param wildcard_domain: Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above.
         :param full_private: When true, Fully Qualified Domain Names are accessible exclusively within the VPC.
         :return: :class:`DNSStage <DNSStage>`
 
@@ -1050,7 +1050,7 @@ class EdgeServicesV1Beta1API(API):
         One-Of ('next'): at most one of 'tls_stage_id', 'cache_stage_id', 'backend_stage_id' could be set.
         :param backend_stage_id: Backend stage ID the DNS stage will be linked to.
         One-Of ('next'): at most one of 'tls_stage_id', 'cache_stage_id', 'backend_stage_id' could be set.
-        :param wildcard_domain: Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work).
+        :param wildcard_domain: Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above.
         :param full_private: When true, Fully Qualified Domain Names are accessible exclusively within the VPC.
         :return: :class:`DNSStage <DNSStage>`
 

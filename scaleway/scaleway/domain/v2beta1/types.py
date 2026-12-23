@@ -19,6 +19,16 @@ from ...std.types import (
 )
 
 
+class ContactCheckState(str, Enum, metaclass=StrEnumMeta):
+    UNKNOWN_CONTACT_CHECK_STATE = "unknown_contact_check_state"
+    COMPATIBLE = "compatible"
+    MISSING_PARAMETERS = "missing_parameters"
+    INCOMPATIBLE = "incompatible"
+
+    def __str__(self) -> str:
+        return str(self.value)
+
+
 class ContactEmailStatus(str, Enum, metaclass=StrEnumMeta):
     EMAIL_STATUS_UNKNOWN = "email_status_unknown"
     VALIDATED = "validated"
@@ -214,6 +224,8 @@ class ListContactsRequestOrderBy(str, Enum, metaclass=StrEnumMeta):
     CREATED_AT_DESC = "created_at_desc"
     EMAIL_ASC = "email_asc"
     EMAIL_DESC = "email_desc"
+    DOMAINS_COUNT_ASC = "domains_count_asc"
+    DOMAINS_COUNT_DESC = "domains_count_desc"
 
     def __str__(self) -> str:
         return str(self.value)
@@ -594,6 +606,40 @@ class TldOffer:
 
 
 @dataclass
+class UpdateContactRequestQuestion:
+    question: Optional[str] = None
+    answer: Optional[str] = None
+
+
+@dataclass
+class CheckContactsCompatibilityResponseContactCheckFinding:
+    rule: str
+    """
+    Name of the evaluated rule.
+    """
+
+    tld: str
+    """
+    TLD the rule applies to.
+    """
+
+    state: ContactCheckState
+    """
+    State of the finding.
+    """
+
+    missing_field: str
+    """
+    Name of the missing contact field (e.g. extension_it.pin).
+    """
+
+    help_message: str
+    """
+    Message helping the user fix the incompatibility or provide the missing information.
+    """
+
+
+@dataclass
 class DSRecord:
     key_id: int
     """
@@ -647,6 +693,16 @@ class Contact:
     id: str
     """
     The unique identifier of the contact.
+    """
+
+    organization_id: str
+    """
+    The organization ID associated with the contact.
+    """
+
+    project_id: str
+    """
+    The project ID associated with the contact.
     """
 
     legal_form: ContactLegalForm
@@ -990,9 +1046,133 @@ class NewContact:
 
 
 @dataclass
+class UpdateContactRequest:
+    contact_id: str
+    """
+    ID of the contact to update.
+    """
+
+    lang: StdLanguageCode
+    """
+    Preferred language of the contact.
+    """
+
+    email: Optional[str] = None
+    """
+    Email address of the contact.
+    """
+
+    email_alt: Optional[str] = None
+    """
+    Alternative email address of the contact.
+    """
+
+    phone_number: Optional[str] = None
+    """
+    Phone number of the contact, normalized to +CC.NationalNumber format.
+    """
+
+    fax_number: Optional[str] = None
+    """
+    Fax number of the contact, normalized to +CC.NationalNumber format.
+    """
+
+    address_line_1: Optional[str] = None
+    """
+    First line of the contact's address.
+    """
+
+    address_line_2: Optional[str] = None
+    """
+    Second line of the contact's address.
+    """
+
+    zip: Optional[str] = None
+    """
+    Postal code of the contact.
+    """
+
+    city: Optional[str] = None
+    """
+    City of the contact.
+    """
+
+    country: Optional[str] = None
+    """
+    Country code of the contact (ISO 3166-1 alpha-2 format). Not updatable; returns an error if changed.
+    """
+
+    vat_identification_code: Optional[str] = None
+    """
+    VAT identification code of the contact.
+    """
+
+    company_identification_code: Optional[str] = None
+    """
+    Company identification code of the contact (SIRET/SIREN for French contacts, any format for others).
+    """
+
+    resale: Optional[bool] = False
+    """
+    Indicates whether the contact's information can be resold.
+    """
+
+    extension_fr: Optional[ContactExtensionFR] = None
+    """
+    Additional information required for AFNIC-managed TLDs (.fr, .re, .pm, .yt, .wf, .tf).
+    """
+
+    extension_eu: Optional[ContactExtensionEU] = None
+    """
+    Additional information required for .eu domains. Conditionally required.
+    """
+
+    extension_nl: Optional[ContactExtensionNL] = None
+    """
+    Additional information required for .nl domains. Auto-populated for individuals.
+    """
+
+    extension_it: Optional[ContactExtensionIT] = None
+    """
+    Additional information required for .it domains. Contains a PIN.
+    """
+
+    whois_opt_in: Optional[bool] = False
+    """
+    Indicates whether the contact's information is published in the WHOIS database.
+    """
+
+    state: Optional[str] = None
+    """
+    State or region of the contact.
+    """
+
+    questions: Optional[list[UpdateContactRequestQuestion]] = field(
+        default_factory=list
+    )
+
+
+@dataclass
 class CheckContactsCompatibilityResponseContactCheckResult:
     compatible: bool
+    """
+    Indicates whether the contact is compatible with the domains or TLDs.
+    """
+
+    state: ContactCheckState
+    """
+    State of the contact check (compatible, missing_parameters or incompatible).
+    """
+
+    findings: list[CheckContactsCompatibilityResponseContactCheckFinding]
+    """
+    Detailed findings of the check, one per evaluated rule.
+    """
+
     error_message: Optional[str] = None
+    """
+    Error message when the contact is not compatible. Superseded by state and findings.
+    """
 
 
 @dataclass
@@ -1056,6 +1236,16 @@ class ContactRoles:
     roles: dict[str, ContactRolesRoles]
     """
     Map of domain names to the contact's roles on each domain.
+    """
+
+    domains_count: int
+    """
+    Number of domains the contact is linked to.
+    """
+
+    compatibility_states: dict[str, ContactCheckState]
+    """
+    Map of the request compatibility_domains to the contact's compatibility state for each domain, evaluated as the compatibility_role.
     """
 
     contact: Optional[Contact] = None
@@ -1353,12 +1543,6 @@ class Task:
 class TransferInDomainRequestTransferRequest:
     domain: str
     auth_code: str
-
-
-@dataclass
-class UpdateContactRequestQuestion:
-    question: Optional[str] = None
-    answer: Optional[str] = None
 
 
 @dataclass
@@ -2107,6 +2291,8 @@ class RegistrarApiBuyDomainsRequest:
 
     owner_contact: Optional[NewContact] = None
 
+    owner_contact_update: Optional[UpdateContactRequest] = None
+
     administrative_contact_id: Optional[str] = None
 
     administrative_contact: Optional[NewContact] = None
@@ -2426,6 +2612,18 @@ class RegistrarApiListContactsRequest:
     search: Optional[str] = None
     """
     Fuzzy search in firstname, lastname, email, and company_name.
+    """
+
+    compatibility_domains: Optional[list[str]] = field(default_factory=list)
+    """
+    Reference domains to evaluate each listed contact against. Does not filter the list.
+    """
+
+    compatibility_role: Optional[ListContactsRequestRole] = (
+        ListContactsRequestRole.UNKNOWN_ROLE
+    )
+    """
+    Role the listed contacts are evaluated as, only meaningful with compatibility_domains. Defaults to owner.
     """
 
 

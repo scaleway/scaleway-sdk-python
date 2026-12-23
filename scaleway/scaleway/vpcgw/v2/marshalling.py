@@ -7,6 +7,7 @@ from dateutil import parser
 from scaleway_core.profile import ProfileDefaults
 from .types import (
     GatewayNetworkStatus,
+    GatewayRoutingType,
     GatewayStatus,
     PatRuleProtocol,
     GatewayNetwork,
@@ -327,6 +328,12 @@ def unmarshal_Gateway(data: Any) -> Gateway:
         args["bastion_allowed_ips"] = field
     else:
         args["bastion_allowed_ips"] = []
+
+    field = data.get("routing_type", None)
+    if field is not None:
+        args["routing_type"] = field
+    else:
+        args["routing_type"] = GatewayRoutingType.UNKNOWN_ROUTING_TYPE
 
     field = data.get("zone", None)
     if field is not None:
@@ -674,6 +681,9 @@ def marshal_CreateGatewayRequest(
 
     if request.bastion_port is not None:
         output["bastion_port"] = request.bastion_port
+
+    if request.routing_type is not None:
+        output["routing_type"] = request.routing_type
 
     return output
 

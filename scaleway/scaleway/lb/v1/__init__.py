@@ -17,6 +17,7 @@ from .types import LbTypeStock
 from .types import ListAclRequestOrderBy
 from .types import ListBackendsRequestOrderBy
 from .types import ListCertificatesRequestOrderBy
+from .types import ListFailoverGroupsRequestOrderBy
 from .types import ListFrontendsRequestOrderBy
 from .types import ListIpsRequestIpType
 from .types import ListLbsRequestOrderBy
@@ -51,6 +52,7 @@ from .types import Certificate
 from .types import AclAction
 from .types import AclMatch
 from .types import Frontend
+from .types import LbPeer
 from .types import PrivateNetworkDHCPConfig
 from .types import PrivateNetworkIpamConfig
 from .types import PrivateNetworkStaticConfig
@@ -59,6 +61,7 @@ from .types import CreateCertificateRequestCustomCertificate
 from .types import CreateCertificateRequestLetsencryptConfig
 from .types import BackendServerStats
 from .types import Acl
+from .types import FailoverGroup
 from .types import PrivateNetwork
 from .types import LbType
 from .types import Route
@@ -99,6 +102,7 @@ from .types import ListBackendsRequest
 from .types import ListBackendsResponse
 from .types import ListCertificatesRequest
 from .types import ListCertificatesResponse
+from .types import ListFailoverGroupsResponse
 from .types import ListFrontendsRequest
 from .types import ListFrontendsResponse
 from .types import ListIPsRequest
@@ -161,6 +165,7 @@ from .types import ZonedApiListAclsRequest
 from .types import ZonedApiListBackendStatsRequest
 from .types import ZonedApiListBackendsRequest
 from .types import ZonedApiListCertificatesRequest
+from .types import ZonedApiListFailoverGroupsRequest
 from .types import ZonedApiListFrontendsRequest
 from .types import ZonedApiListIPsRequest
 from .types import ZonedApiListLbPrivateNetworksRequest
@@ -169,6 +174,7 @@ from .types import ZonedApiListLbsRequest
 from .types import ZonedApiListRoutesRequest
 from .types import ZonedApiListSubscriberRequest
 from .types import ZonedApiMigrateLbRequest
+from .types import ZonedApiMoveRegionalIpamIPRequest
 from .types import ZonedApiReleaseIpRequest
 from .types import ZonedApiRemoveBackendServersRequest
 from .types import ZonedApiSetAclsRequest
@@ -206,6 +212,7 @@ __all__ = [
     "ListAclRequestOrderBy",
     "ListBackendsRequestOrderBy",
     "ListCertificatesRequestOrderBy",
+    "ListFailoverGroupsRequestOrderBy",
     "ListFrontendsRequestOrderBy",
     "ListIpsRequestIpType",
     "ListLbsRequestOrderBy",
@@ -240,6 +247,7 @@ __all__ = [
     "AclAction",
     "AclMatch",
     "Frontend",
+    "LbPeer",
     "PrivateNetworkDHCPConfig",
     "PrivateNetworkIpamConfig",
     "PrivateNetworkStaticConfig",
@@ -248,6 +256,7 @@ __all__ = [
     "CreateCertificateRequestLetsencryptConfig",
     "BackendServerStats",
     "Acl",
+    "FailoverGroup",
     "PrivateNetwork",
     "LbType",
     "Route",
@@ -288,6 +297,7 @@ __all__ = [
     "ListBackendsResponse",
     "ListCertificatesRequest",
     "ListCertificatesResponse",
+    "ListFailoverGroupsResponse",
     "ListFrontendsRequest",
     "ListFrontendsResponse",
     "ListIPsRequest",
@@ -350,6 +360,7 @@ __all__ = [
     "ZonedApiListBackendStatsRequest",
     "ZonedApiListBackendsRequest",
     "ZonedApiListCertificatesRequest",
+    "ZonedApiListFailoverGroupsRequest",
     "ZonedApiListFrontendsRequest",
     "ZonedApiListIPsRequest",
     "ZonedApiListLbPrivateNetworksRequest",
@@ -358,6 +369,7 @@ __all__ = [
     "ZonedApiListRoutesRequest",
     "ZonedApiListSubscriberRequest",
     "ZonedApiMigrateLbRequest",
+    "ZonedApiMoveRegionalIpamIPRequest",
     "ZonedApiReleaseIpRequest",
     "ZonedApiRemoveBackendServersRequest",
     "ZonedApiSetAclsRequest",

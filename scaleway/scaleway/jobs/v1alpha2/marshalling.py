@@ -211,6 +211,12 @@ def unmarshal_JobDefinition(data: Any) -> JobDefinition:
     else:
         args["project_id"] = None
 
+    field = data.get("created_at", None)
+    if field is not None:
+        args["created_at"] = parser.isoparse(field) if isinstance(field, str) else field
+    else:
+        args["created_at"] = None
+
     field = data.get("cpu_limit", None)
     if field is not None:
         args["cpu_limit"] = field
@@ -222,18 +228,6 @@ def unmarshal_JobDefinition(data: Any) -> JobDefinition:
         args["memory_limit"] = field
     else:
         args["memory_limit"] = 0
-
-    field = data.get("created_at", None)
-    if field is not None:
-        args["created_at"] = parser.isoparse(field) if isinstance(field, str) else field
-    else:
-        args["created_at"] = None
-
-    field = data.get("updated_at", None)
-    if field is not None:
-        args["updated_at"] = parser.isoparse(field) if isinstance(field, str) else field
-    else:
-        args["updated_at"] = None
 
     field = data.get("local_storage_capacity", None)
     if field is not None:
@@ -277,6 +271,12 @@ def unmarshal_JobDefinition(data: Any) -> JobDefinition:
     else:
         args["region"] = None
 
+    field = data.get("updated_at", None)
+    if field is not None:
+        args["updated_at"] = parser.isoparse(field) if isinstance(field, str) else field
+    else:
+        args["updated_at"] = None
+
     field = data.get("command", None)
     if field is not None:
         args["command"] = field
@@ -300,6 +300,12 @@ def unmarshal_JobDefinition(data: Any) -> JobDefinition:
         args["retry_policy"] = unmarshal_RetryPolicy(field)
     else:
         args["retry_policy"] = None
+
+    field = data.get("private_network_id", None)
+    if field is not None:
+        args["private_network_id"] = field
+    else:
+        args["private_network_id"] = None
 
     return JobDefinition(**args)
 
@@ -439,6 +445,12 @@ def unmarshal_JobRun(data: Any) -> JobRun:
         args["attempts"] = field
     else:
         args["attempts"] = 0
+
+    field = data.get("private_network_id", None)
+    if field is not None:
+        args["private_network_id"] = field
+    else:
+        args["private_network_id"] = None
 
     return JobRun(**args)
 
@@ -782,14 +794,14 @@ def marshal_CreateJobDefinitionRequest(
     if request.name is not None:
         output["name"] = request.name
 
-    if request.description is not None:
-        output["description"] = request.description
-
     if request.command is not None:
         output["command"] = request.command
 
     if request.startup_command is not None:
         output["startup_command"] = request.startup_command
+
+    if request.description is not None:
+        output["description"] = request.description
 
     if request.args is not None:
         output["args"] = request.args
@@ -814,6 +826,9 @@ def marshal_CreateJobDefinitionRequest(
 
     if request.retry_policy is not None:
         output["retry_policy"] = marshal_RetryPolicy(request.retry_policy, defaults)
+
+    if request.private_network_id is not None:
+        output["private_network_id"] = request.private_network_id
 
     return output
 
@@ -1007,6 +1022,9 @@ def marshal_UpdateJobDefinitionRequest(
         output["retry_policy"] = marshal_UpdateJobDefinitionRequestUpdateRetryPolicy(
             request.retry_policy, defaults
         )
+
+    if request.private_network_id is not None:
+        output["private_network_id"] = request.private_network_id
 
     return output
 

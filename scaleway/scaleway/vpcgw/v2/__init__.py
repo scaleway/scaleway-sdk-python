@@ -2,6 +2,7 @@
 # If you have any remark or suggestion do not hesitate to open an issue.
 from .types import GatewayNetworkStatus
 from .content import GATEWAY_NETWORK_TRANSIENT_STATUSES
+from .types import GatewayRoutingType
 from .types import GatewayStatus
 from .content import GATEWAY_TRANSIENT_STATUSES
 from .types import ListGatewayNetworksRequestOrderBy
@@ -55,6 +56,7 @@ from .api import VpcgwV2API
 __all__ = [
     "GatewayNetworkStatus",
     "GATEWAY_NETWORK_TRANSIENT_STATUSES",
+    "GatewayRoutingType",
     "GatewayStatus",
     "GATEWAY_TRANSIENT_STATUSES",
     "ListGatewayNetworksRequestOrderBy",

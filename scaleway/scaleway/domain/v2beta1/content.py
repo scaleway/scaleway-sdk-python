@@ -2,15 +2,23 @@
 # If you have any remark or suggestion do not hesitate to open an issue.
 
 from .types import (
+    ContactStatus,
     DNSZoneStatus,
     DomainFeatureStatus,
     DomainRegistrationStatusTransferStatus,
     DomainStatus,
     HostStatus,
+    InboundTransferStatus,
     SSLCertificateStatus,
     TaskStatus,
 )
 
+CONTACT_TRANSIENT_STATUSES: list[ContactStatus] = [
+    ContactStatus.PENDING,
+]
+"""
+Lists transient statutes of the enum :class:`ContactStatus <ContactStatus>`.
+"""
 DNS_ZONE_TRANSIENT_STATUSES: list[DNSZoneStatus] = [
     DNSZoneStatus.PENDING,
 ]
@@ -28,6 +36,7 @@ DOMAIN_REGISTRATION_STATUS_TRANSFER_TRANSIENT_STATUSES: list[
     DomainRegistrationStatusTransferStatus
 ] = [
     DomainRegistrationStatusTransferStatus.PENDING,
+    DomainRegistrationStatusTransferStatus.WAITING_VOTE,
     DomainRegistrationStatusTransferStatus.PROCESSING,
 ]
 """
@@ -52,6 +61,12 @@ HOST_TRANSIENT_STATUSES: list[HostStatus] = [
 """
 Lists transient statutes of the enum :class:`HostStatus <HostStatus>`.
 """
+INBOUND_TRANSFER_TRANSIENT_STATUSES: list[InboundTransferStatus] = [
+    InboundTransferStatus.IN_PROGRESS,
+]
+"""
+Lists transient statutes of the enum :class:`InboundTransferStatus <InboundTransferStatus>`.
+"""
 SSL_CERTIFICATE_TRANSIENT_STATUSES: list[SSLCertificateStatus] = [
     SSLCertificateStatus.PENDING,
 ]
@@ -59,6 +74,7 @@ SSL_CERTIFICATE_TRANSIENT_STATUSES: list[SSLCertificateStatus] = [
 Lists transient statutes of the enum :class:`SSLCertificateStatus <SSLCertificateStatus>`.
 """
 TASK_TRANSIENT_STATUSES: list[TaskStatus] = [
+    TaskStatus.WAITING_PAYMENT,
     TaskStatus.PENDING,
 ]
 """

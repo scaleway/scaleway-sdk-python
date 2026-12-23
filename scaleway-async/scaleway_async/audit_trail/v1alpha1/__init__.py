@@ -25,6 +25,7 @@ from .types import RunStatus
 from .content import RUN_TRANSIENT_STATUSES
 from .types import ServerlessContainersTriggerInfoSourceType
 from .types import ServerlessFunctionsTriggerInfoInputType
+from .types import ServerlessJobsTriggerInfoSourceType
 from .types import SystemEventKind
 from .types import AccountContractSignatureInfoAccountContractInfo
 from .types import AccountContractSignatureInfo
@@ -53,7 +54,7 @@ from .types import EdgeServicesWAFStageInfo
 from .types import InstancePrivateNetworkInterfaceInfo
 from .types import InstanceServerInfo
 from .types import IpamIpInfo
-from .types import KafkClusterInfo
+from .types import KafkaClusterInfo
 from .types import KeyManagerKeyInfo
 from .types import KubernetesACLInfo
 from .types import KubernetesClusterInfo
@@ -79,6 +80,10 @@ from .types import ServerlessFunctionsDomainInfo
 from .types import ServerlessFunctionsFunctionInfo
 from .types import ServerlessFunctionsNamespaceInfo
 from .types import ServerlessFunctionsTriggerInfo
+from .types import ServerlessJobsJobDefinitionInfo
+from .types import ServerlessJobsJobRunInfo
+from .types import ServerlessJobsSecretInfo
+from .types import ServerlessJobsTriggerInfo
 from .types import VpcConnectorInfo
 from .types import VpcGwGatewayInfo
 from .types import VpcGwGatewayNetworkInfo
@@ -177,6 +182,7 @@ __all__ = [
     "RUN_TRANSIENT_STATUSES",
     "ServerlessContainersTriggerInfoSourceType",
     "ServerlessFunctionsTriggerInfoInputType",
+    "ServerlessJobsTriggerInfoSourceType",
     "SystemEventKind",
     "AccountContractSignatureInfoAccountContractInfo",
     "AccountContractSignatureInfo",
@@ -205,7 +211,7 @@ __all__ = [
     "InstancePrivateNetworkInterfaceInfo",
     "InstanceServerInfo",
     "IpamIpInfo",
-    "KafkClusterInfo",
+    "KafkaClusterInfo",
     "KeyManagerKeyInfo",
     "KubernetesACLInfo",
     "KubernetesClusterInfo",
@@ -231,6 +237,10 @@ __all__ = [
     "ServerlessFunctionsFunctionInfo",
     "ServerlessFunctionsNamespaceInfo",
     "ServerlessFunctionsTriggerInfo",
+    "ServerlessJobsJobDefinitionInfo",
+    "ServerlessJobsJobRunInfo",
+    "ServerlessJobsSecretInfo",
+    "ServerlessJobsTriggerInfo",
     "VpcConnectorInfo",
     "VpcGwGatewayInfo",
     "VpcGwGatewayNetworkInfo",

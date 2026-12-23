@@ -1,10 +1,12 @@
 # This file was automatically generated. DO NOT EDIT.
 # If you have any remark or suggestion do not hesitate to open an issue.
+from .types import ContactCheckState
 from .types import ContactEmailStatus
 from .types import ContactExtensionFRMode
 from .types import ContactExtensionNLLegalForm
 from .types import ContactLegalForm
 from .types import ContactStatus
+from .content import CONTACT_TRANSIENT_STATUSES
 from .types import DNSZoneStatus
 from .content import DNS_ZONE_TRANSIENT_STATUSES
 from .types import DSRecordAlgorithm
@@ -18,6 +20,7 @@ from .content import DOMAIN_TRANSIENT_STATUSES
 from .types import HostStatus
 from .content import HOST_TRANSIENT_STATUSES
 from .types import InboundTransferStatus
+from .content import INBOUND_TRANSFER_TRANSIENT_STATUSES
 from .types import LinkedProduct
 from .types import ListContactsRequestOrderBy
 from .types import ListContactsRequestRole
@@ -58,6 +61,8 @@ from .types import ContactExtensionIT
 from .types import ContactExtensionNL
 from .types import ContactQuestion
 from .types import TldOffer
+from .types import UpdateContactRequestQuestion
+from .types import CheckContactsCompatibilityResponseContactCheckFinding
 from .types import DSRecord
 from .types import RecordChangeAdd
 from .types import RecordChangeClear
@@ -70,6 +75,7 @@ from .types import DomainRegistrationStatusExternalDomain
 from .types import DomainRegistrationStatusTransfer
 from .types import Tld
 from .types import NewContact
+from .types import UpdateContactRequest
 from .types import CheckContactsCompatibilityResponseContactCheckResult
 from .types import DNSZone
 from .types import DomainDNSSEC
@@ -87,7 +93,6 @@ from .types import RenewableDomain
 from .types import SSLCertificate
 from .types import Task
 from .types import TransferInDomainRequestTransferRequest
-from .types import UpdateContactRequestQuestion
 from .types import AvailableDomain
 from .types import CheckContactsCompatibilityResponse
 from .types import ClearDNSZoneRecordsRequest
@@ -183,11 +188,13 @@ from .api import DomainV2Beta1RegistrarAPI
 from .api import DomainV2Beta1UnauthenticatedRegistrarAPI
 
 __all__ = [
+    "ContactCheckState",
     "ContactEmailStatus",
     "ContactExtensionFRMode",
     "ContactExtensionNLLegalForm",
     "ContactLegalForm",
     "ContactStatus",
+    "CONTACT_TRANSIENT_STATUSES",
     "DNSZoneStatus",
     "DNS_ZONE_TRANSIENT_STATUSES",
     "DSRecordAlgorithm",
@@ -201,6 +208,7 @@ __all__ = [
     "HostStatus",
     "HOST_TRANSIENT_STATUSES",
     "InboundTransferStatus",
+    "INBOUND_TRANSFER_TRANSIENT_STATUSES",
     "LinkedProduct",
     "ListContactsRequestOrderBy",
     "ListContactsRequestRole",
@@ -241,6 +249,8 @@ __all__ = [
     "ContactExtensionNL",
     "ContactQuestion",
     "TldOffer",
+    "UpdateContactRequestQuestion",
+    "CheckContactsCompatibilityResponseContactCheckFinding",
     "DSRecord",
     "RecordChangeAdd",
     "RecordChangeClear",
@@ -253,6 +263,7 @@ __all__ = [
     "DomainRegistrationStatusTransfer",
     "Tld",
     "NewContact",
+    "UpdateContactRequest",
     "CheckContactsCompatibilityResponseContactCheckResult",
     "DNSZone",
     "DomainDNSSEC",
@@ -270,7 +281,6 @@ __all__ = [
     "SSLCertificate",
     "Task",
     "TransferInDomainRequestTransferRequest",
-    "UpdateContactRequestQuestion",
     "AvailableDomain",
     "CheckContactsCompatibilityResponse",
     "ClearDNSZoneRecordsRequest",

@@ -61,6 +61,9 @@ from .types import (
     ListBackendStatsResponse,
     ListBackendsResponse,
     ListCertificatesResponse,
+    LbPeer,
+    FailoverGroup,
+    ListFailoverGroupsResponse,
     ListFrontendsResponse,
     ListIpsResponse,
     ListLbPrivateNetworksResponse,
@@ -108,6 +111,7 @@ from .types import (
     ZonedApiCreateSubscriberRequest,
     ZonedApiDetachPrivateNetworkRequest,
     ZonedApiMigrateLbRequest,
+    ZonedApiMoveRegionalIpamIPRequest,
     ZonedApiRemoveBackendServersRequest,
     AclSpec,
     ZonedApiSetAclsRequest,
@@ -1673,6 +1677,85 @@ def unmarshal_ListCertificatesResponse(data: Any) -> ListCertificatesResponse:
         args["total_count"] = 0
 
     return ListCertificatesResponse(**args)
+
+
+def unmarshal_LbPeer(data: Any) -> LbPeer:
+    if not isinstance(data, dict):
+        raise TypeError(
+            "Unmarshalling the type 'LbPeer' failed as data isn't a dictionary."
+        )
+
+    args: dict[str, Any] = {}
+
+    field = data.get("lb_id", None)
+    if field is not None:
+        args["lb_id"] = field
+    else:
+        args["lb_id"] = None
+
+    field = data.get("lb_zone", None)
+    if field is not None:
+        args["lb_zone"] = field
+    else:
+        args["lb_zone"] = None
+
+    field = data.get("active", None)
+    if field is not None:
+        args["active"] = field
+    else:
+        args["active"] = False
+
+    return LbPeer(**args)
+
+
+def unmarshal_FailoverGroup(data: Any) -> FailoverGroup:
+    if not isinstance(data, dict):
+        raise TypeError(
+            "Unmarshalling the type 'FailoverGroup' failed as data isn't a dictionary."
+        )
+
+    args: dict[str, Any] = {}
+
+    field = data.get("ipam_id", None)
+    if field is not None:
+        args["ipam_id"] = field
+    else:
+        args["ipam_id"] = None
+
+    field = data.get("lbs", None)
+    if field is not None:
+        args["lbs"] = (
+            [unmarshal_LbPeer(v) for v in field] if field is not None else None
+        )
+    else:
+        args["lbs"] = []
+
+    return FailoverGroup(**args)
+
+
+def unmarshal_ListFailoverGroupsResponse(data: Any) -> ListFailoverGroupsResponse:
+    if not isinstance(data, dict):
+        raise TypeError(
+            "Unmarshalling the type 'ListFailoverGroupsResponse' failed as data isn't a dictionary."
+        )
+
+    args: dict[str, Any] = {}
+
+    field = data.get("failover_groups", None)
+    if field is not None:
+        args["failover_groups"] = (
+            [unmarshal_FailoverGroup(v) for v in field] if field is not None else None
+        )
+    else:
+        args["failover_groups"] = None
+
+    field = data.get("total_count", None)
+    if field is not None:
+        args["total_count"] = field
+    else:
+        args["total_count"] = None
+
+    return ListFailoverGroupsResponse(**args)
 
 
 def unmarshal_ListFrontendsResponse(data: Any) -> ListFrontendsResponse:
@@ -3365,6 +3448,18 @@ def marshal_ZonedApiMigrateLbRequest(
 
     if request.type_ is not None:
         output["type"] = request.type_
+
+    return output
+
+
+def marshal_ZonedApiMoveRegionalIpamIPRequest(
+    request: ZonedApiMoveRegionalIpamIPRequest,
+    defaults: ProfileDefaults,
+) -> dict[str, Any]:
+    output: dict[str, Any] = {}
+
+    if request.ipam_id is not None:
+        output["ipam_id"] = request.ipam_id
 
     return output
 

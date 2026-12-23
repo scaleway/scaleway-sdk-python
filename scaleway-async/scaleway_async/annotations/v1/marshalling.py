@@ -11,9 +11,6 @@ from .types import (
     Binding,
     Key,
     Value,
-    DeleteAllBindingsMatchingSRNResponse,
-    DeleteAllBindingsMatchingValueResponse,
-    DeleteAllValuesMatchingKeyResponse,
     ListAllKeysAndValuesResponseValue,
     ListAllKeysAndValuesResponseKey,
     ListAllKeysAndValuesResponse,
@@ -237,63 +234,6 @@ def unmarshal_Value(data: Any) -> Value:
         args["updated_at"] = None
 
     return Value(**args)
-
-
-def unmarshal_DeleteAllBindingsMatchingSRNResponse(
-    data: Any,
-) -> DeleteAllBindingsMatchingSRNResponse:
-    if not isinstance(data, dict):
-        raise TypeError(
-            "Unmarshalling the type 'DeleteAllBindingsMatchingSRNResponse' failed as data isn't a dictionary."
-        )
-
-    args: dict[str, Any] = {}
-
-    field = data.get("total_deleted", None)
-    if field is not None:
-        args["total_deleted"] = field
-    else:
-        args["total_deleted"] = 0
-
-    return DeleteAllBindingsMatchingSRNResponse(**args)
-
-
-def unmarshal_DeleteAllBindingsMatchingValueResponse(
-    data: Any,
-) -> DeleteAllBindingsMatchingValueResponse:
-    if not isinstance(data, dict):
-        raise TypeError(
-            "Unmarshalling the type 'DeleteAllBindingsMatchingValueResponse' failed as data isn't a dictionary."
-        )
-
-    args: dict[str, Any] = {}
-
-    field = data.get("total_deleted", None)
-    if field is not None:
-        args["total_deleted"] = field
-    else:
-        args["total_deleted"] = 0
-
-    return DeleteAllBindingsMatchingValueResponse(**args)
-
-
-def unmarshal_DeleteAllValuesMatchingKeyResponse(
-    data: Any,
-) -> DeleteAllValuesMatchingKeyResponse:
-    if not isinstance(data, dict):
-        raise TypeError(
-            "Unmarshalling the type 'DeleteAllValuesMatchingKeyResponse' failed as data isn't a dictionary."
-        )
-
-    args: dict[str, Any] = {}
-
-    field = data.get("total_deleted", None)
-    if field is not None:
-        args["total_deleted"] = field
-    else:
-        args["total_deleted"] = 0
-
-    return DeleteAllValuesMatchingKeyResponse(**args)
 
 
 def unmarshal_ListAllKeysAndValuesResponseValue(
