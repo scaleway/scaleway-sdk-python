@@ -111,7 +111,7 @@ from .types import (
     ZonedApiCreateSubscriberRequest,
     ZonedApiDetachPrivateNetworkRequest,
     ZonedApiMigrateLbRequest,
-    ZonedApiMoveIpamRegionalIPRequest,
+    ZonedApiMoveRegionalIpamIPRequest,
     ZonedApiRemoveBackendServersRequest,
     AclSpec,
     ZonedApiSetAclsRequest,
@@ -3452,8 +3452,8 @@ def marshal_ZonedApiMigrateLbRequest(
     return output
 
 
-def marshal_ZonedApiMoveIpamRegionalIPRequest(
-    request: ZonedApiMoveIpamRegionalIPRequest,
+def marshal_ZonedApiMoveRegionalIpamIPRequest(
+    request: ZonedApiMoveRegionalIpamIPRequest,
     defaults: ProfileDefaults,
 ) -> dict[str, Any]:
     output: dict[str, Any] = {}
