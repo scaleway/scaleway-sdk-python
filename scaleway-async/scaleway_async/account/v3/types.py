@@ -269,6 +269,11 @@ class ContractSignature:
     The Organization ID which signed the contract.
     """
 
+    srn: str
+    """
+    The SRN of the contract signature.
+    """
+
     created_at: Optional[datetime] = None
     """
     The creation date of the contract signature.
