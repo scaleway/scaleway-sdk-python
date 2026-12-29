@@ -19,6 +19,7 @@ from .types import SecurityGroupRuleAction
 from .types import SecurityGroupRuleDirection
 from .types import SecurityGroupRuleProtocol
 from .types import ServerArchitecture
+from .types import ServerCDROMOption
 from .types import ServerFilesystemStatus
 from .content import SERVER_FILESYSTEM_TRANSIENT_STATUSES
 from .types import ServerIPStatus
@@ -198,6 +199,7 @@ __all__ = [
     "SecurityGroupRuleDirection",
     "SecurityGroupRuleProtocol",
     "ServerArchitecture",
+    "ServerCDROMOption",
     "ServerFilesystemStatus",
     "SERVER_FILESYSTEM_TRANSIENT_STATUSES",
     "ServerIPStatus",

@@ -18,6 +18,7 @@ from .types import (
     SecurityGroupRuleDirection,
     SecurityGroupRuleProtocol,
     ServerArchitecture,
+    ServerCDROMOption,
     ServerStatus,
     ServerTypeArchitecture,
     ServerTypeAvailability,
@@ -2364,18 +2365,6 @@ def unmarshal_Server(data: Any) -> Server:
     else:
         args["volumes"] = []
 
-    field = data.get("placement_group_id", None)
-    if field is not None:
-        args["placement_group_id"] = field
-    else:
-        args["placement_group_id"] = None
-
-    field = data.get("dedicated_pool_id", None)
-    if field is not None:
-        args["dedicated_pool_id"] = field
-    else:
-        args["dedicated_pool_id"] = None
-
     field = data.get("filesystems", None)
     if field is not None:
         args["filesystems"] = (
@@ -2419,6 +2408,24 @@ def unmarshal_Server(data: Any) -> Server:
         args["zone"] = field
     else:
         args["zone"] = None
+
+    field = data.get("cdrom_option", None)
+    if field is not None:
+        args["cdrom_option"] = field
+    else:
+        args["cdrom_option"] = ServerCDROMOption.UNKNOWN_CDROM_OPTION
+
+    field = data.get("placement_group_id", None)
+    if field is not None:
+        args["placement_group_id"] = field
+    else:
+        args["placement_group_id"] = None
+
+    field = data.get("dedicated_pool_id", None)
+    if field is not None:
+        args["dedicated_pool_id"] = field
+    else:
+        args["dedicated_pool_id"] = None
 
     field = data.get("created_at", None)
     if field is not None:
@@ -2646,6 +2653,12 @@ def unmarshal_Template(data: Any) -> Template:
         args["filesystem_ids"] = field
     else:
         args["filesystem_ids"] = []
+
+    field = data.get("cdrom_option", None)
+    if field is not None:
+        args["cdrom_option"] = field
+    else:
+        args["cdrom_option"] = ServerCDROMOption.UNKNOWN_CDROM_OPTION
 
     field = data.get("zone", None)
     if field is not None:
@@ -3087,6 +3100,9 @@ def marshal_CreateServerRequest(
             )
         )
 
+    if request.cdrom_option is not None:
+        output["cdrom_option"] = request.cdrom_option
+
     return output
 
 
@@ -3195,6 +3211,9 @@ def marshal_CreateTemplateRequest(
 
     if request.windows_rdp_ssh_key_id is not None:
         output["windows_rdp_ssh_key_id"] = request.windows_rdp_ssh_key_id
+
+    if request.cdrom_option is not None:
+        output["cdrom_option"] = request.cdrom_option
 
     return output
 
@@ -3564,6 +3583,9 @@ def marshal_UpdateServerRequest(
             )
         )
 
+    if request.cdrom_option is not None:
+        output["cdrom_option"] = request.cdrom_option
+
     return output
 
 
@@ -3644,6 +3666,9 @@ def marshal_UpdateTemplateRequest(
 
     if request.windows_rdp_ssh_key_id is not None:
         output["windows_rdp_ssh_key_id"] = request.windows_rdp_ssh_key_id
+
+    if request.cdrom_option is not None:
+        output["cdrom_option"] = request.cdrom_option
 
     return output
 

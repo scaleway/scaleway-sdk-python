@@ -29,6 +29,7 @@ from .types import (
     SecurityGroupRuleAction,
     SecurityGroupRuleDirection,
     SecurityGroupRuleProtocol,
+    ServerCDROMOption,
     ServerVolumeVolumeType,
     SnapshotVolumeType,
     VolumeVolumeType,
@@ -302,6 +303,7 @@ class InstanceV2Alpha1API(API):
         public_network_interface: Optional[
             CreateServerRequestPublicNetworkInterface
         ] = None,
+        cdrom_option: Optional[ServerCDROMOption] = None,
     ) -> Server:
         """
         Create an Instance.
@@ -316,6 +318,7 @@ class InstanceV2Alpha1API(API):
         :param volumes: Volumes to attach to the server.
         :param windows_rdp_ssh_key_id: IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use.
         :param public_network_interface: Public network interface configuration.
+        :param cdrom_option: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
         :return: :class:`Server <Server>`
 
         Usage:
@@ -344,6 +347,7 @@ class InstanceV2Alpha1API(API):
                     volumes=volumes,
                     windows_rdp_ssh_key_id=windows_rdp_ssh_key_id,
                     public_network_interface=public_network_interface,
+                    cdrom_option=cdrom_option,
                 ),
                 self.client,
             ),
@@ -438,6 +442,7 @@ class InstanceV2Alpha1API(API):
         public_network_interface: Optional[
             UpdateServerRequestPublicNetworkInterface
         ] = None,
+        cdrom_option: Optional[ServerCDROMOption] = None,
     ) -> Server:
         """
         Update an Instance.
@@ -454,6 +459,7 @@ class InstanceV2Alpha1API(API):
         :param windows_rdp_ssh_key_id: New IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use.
         :param protected: Protection status of the server.
         :param public_network_interface: New public network interface configuration.
+        :param cdrom_option: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
         :return: :class:`Server <Server>`
 
         Usage:
@@ -484,6 +490,7 @@ class InstanceV2Alpha1API(API):
                     windows_rdp_ssh_key_id=windows_rdp_ssh_key_id,
                     protected=protected,
                     public_network_interface=public_network_interface,
+                    cdrom_option=cdrom_option,
                 ),
                 self.client,
             ),
@@ -2504,6 +2511,7 @@ class InstanceV2Alpha1API(API):
         ] = None,
         filesystem_ids: Optional[list[str]] = None,
         windows_rdp_ssh_key_id: Optional[str] = None,
+        cdrom_option: Optional[ServerCDROMOption] = None,
     ) -> Template:
         """
         Create a template.
@@ -2522,6 +2530,7 @@ class InstanceV2Alpha1API(API):
         :param private_networks: List of private networks to associate with the template.
         :param filesystem_ids: List of filesystem IDs to associate with the template.
         :param windows_rdp_ssh_key_id: IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use.
+        :param cdrom_option: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
         :return: :class:`Template <Template>`
 
         Usage:
@@ -2556,6 +2565,7 @@ class InstanceV2Alpha1API(API):
                     private_networks=private_networks,
                     filesystem_ids=filesystem_ids,
                     windows_rdp_ssh_key_id=windows_rdp_ssh_key_id,
+                    cdrom_option=cdrom_option,
                 ),
                 self.client,
             ),
@@ -2615,6 +2625,7 @@ class InstanceV2Alpha1API(API):
         public_ip_v4_count: Optional[int] = None,
         public_ip_v6_count: Optional[int] = None,
         windows_rdp_ssh_key_id: Optional[str] = None,
+        cdrom_option: Optional[ServerCDROMOption] = None,
     ) -> Template:
         """
         Update a template.
@@ -2633,6 +2644,7 @@ class InstanceV2Alpha1API(API):
         :param public_ip_v4_count: New number of IPv4 public IPs to attach to servers.
         :param public_ip_v6_count: New number of IPv6 public IPs to attach to servers.
         :param windows_rdp_ssh_key_id: New IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use.
+        :param cdrom_option: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
         :return: :class:`Template <Template>`
 
         Usage:
@@ -2665,6 +2677,7 @@ class InstanceV2Alpha1API(API):
                     public_ip_v4_count=public_ip_v4_count,
                     public_ip_v6_count=public_ip_v6_count,
                     windows_rdp_ssh_key_id=windows_rdp_ssh_key_id,
+                    cdrom_option=cdrom_option,
                 ),
                 self.client,
             ),
