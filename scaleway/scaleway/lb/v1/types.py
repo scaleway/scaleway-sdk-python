@@ -474,6 +474,11 @@ class Ip:
     ID of the IPAM IP address associated with the flexible IP.
     """
 
+    ipam_ip_srn: Optional[str] = None
+    """
+    The SRN of the IPAM IP address associated with the flexible IP.
+    """
+
     region: Optional[ScwRegion] = None
     """
     The region the IP address is in.
@@ -490,6 +495,11 @@ class IpamIP:
     ip_address: str
     """
     Actual IP address.
+    """
+
+    ip_srn: str
+    """
+    The SRN of the IPAM IP.
     """
 
 
@@ -1232,6 +1242,11 @@ class PrivateNetwork:
     private_network_id: str
     """
     Private Network ID.
+    """
+
+    private_network_srn: str
+    """
+    The SRN of the Private Network.
     """
 
     status: PrivateNetworkStatus

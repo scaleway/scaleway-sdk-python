@@ -197,6 +197,12 @@ def unmarshal_Ip(data: Any) -> Ip:
     else:
         args["ipam_ip_id"] = None
 
+    field = data.get("ipam_ip_srn", None)
+    if field is not None:
+        args["ipam_ip_srn"] = field
+    else:
+        args["ipam_ip_srn"] = None
+
     field = data.get("region", None)
     if field is not None:
         args["region"] = field
@@ -225,6 +231,12 @@ def unmarshal_IpamIP(data: Any) -> IpamIP:
         args["ip_address"] = field
     else:
         args["ip_address"] = None
+
+    field = data.get("ip_srn", None)
+    if field is not None:
+        args["ip_srn"] = field
+    else:
+        args["ip_srn"] = None
 
     return IpamIP(**args)
 
@@ -1369,6 +1381,12 @@ def unmarshal_PrivateNetwork(data: Any) -> PrivateNetwork:
         args["private_network_id"] = field
     else:
         args["private_network_id"] = None
+
+    field = data.get("private_network_srn", None)
+    if field is not None:
+        args["private_network_srn"] = field
+    else:
+        args["private_network_srn"] = None
 
     field = data.get("status", None)
     if field is not None:
