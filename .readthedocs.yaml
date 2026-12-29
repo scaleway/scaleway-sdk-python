@@ -9,7 +9,7 @@ build:
     python: "3.14"
   commands:
     # Install Sphinx and the theme (pinned in docs/requirements.txt).
-    - python -m pip install --upgrade pip
+    - python -m pip install pip==26.3.1
     - python -m pip install -r docs/requirements.txt
     # docs/source is gitignored, so the API reference pages are generated here,
     # exactly as the GitHub Pages workflow (docs.yml) and docs/Makefile do.

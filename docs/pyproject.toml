@@ -14,5 +14,5 @@ scaleway = { path = "../scaleway", develop = true }
 scaleway-async = { path = "../scaleway-async", develop = true }
 
 [build-system]
-requires = ["poetry-core"]
+requires = ["poetry-core==2.5.0"]
 build-backend = "poetry.core.masonry.api"
