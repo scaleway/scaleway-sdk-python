@@ -95,6 +95,7 @@ class ResourceType(str, Enum, metaclass=StrEnumMeta):
     ACCOUNT_MAILING_LIST_SUBSCRIPTION = "account_mailing_list_subscription"
     ACCOUNT_PHONE_VALIDATION = "account_phone_validation"
     ACCOUNT_MFA = "account_mfa"
+    ACCOUNT_CONTRACT_SIGNATURE = "account_contract_signature"
     APPLE_SILICON_SERVER = "apple_silicon_server"
     APPLE_SILICON_CONNECTIVITY_DIAGNOSTIC = "apple_silicon_connectivity_diagnostic"
     APPLE_SILICON_RUNNER = "apple_silicon_runner"
