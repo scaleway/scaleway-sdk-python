@@ -194,6 +194,16 @@ class ServerArchitecture(str, Enum, metaclass=StrEnumMeta):
         return str(self.value)
 
 
+class ServerCDROMOption(str, Enum, metaclass=StrEnumMeta):
+    UNKNOWN_CDROM_OPTION = "unknown_cdrom_option"
+    DEFAULT = "default"
+    ENABLED = "enabled"
+    DISABLED = "disabled"
+
+    def __str__(self) -> str:
+        return str(self.value)
+
+
 class ServerFilesystemStatus(str, Enum, metaclass=StrEnumMeta):
     UNKNOWN_STATUS = "unknown_status"
     ATTACHING = "attaching"
@@ -1797,6 +1807,11 @@ class CreateServerRequest:
     Public network interface configuration.
     """
 
+    cdrom_option: Optional[ServerCDROMOption] = ServerCDROMOption.UNKNOWN_CDROM_OPTION
+    """
+    The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+    """
+
 
 @dataclass
 class CreateTemplateRequest:
@@ -1872,6 +1887,11 @@ class CreateTemplateRequest:
     windows_rdp_ssh_key_id: Optional[str] = None
     """
     IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use.
+    """
+
+    cdrom_option: Optional[ServerCDROMOption] = ServerCDROMOption.UNKNOWN_CDROM_OPTION
+    """
+    The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
     """
 
 
@@ -3186,6 +3206,11 @@ class Server:
     Zone in which the server is located.
     """
 
+    cdrom_option: ServerCDROMOption
+    """
+    The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+    """
+
     placement_group_id: Optional[str] = None
     """
     ID of the placement group the server belongs to.
@@ -3478,6 +3503,11 @@ class Template:
     List of filesystem IDs associated with the template.
     """
 
+    cdrom_option: ServerCDROMOption
+    """
+    The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+    """
+
     zone: ScwZone
     """
     Zone in which the template is located.
@@ -3761,6 +3791,11 @@ class UpdateServerRequest:
     New public network interface configuration.
     """
 
+    cdrom_option: Optional[ServerCDROMOption] = ServerCDROMOption.UNKNOWN_CDROM_OPTION
+    """
+    The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+    """
+
 
 @dataclass
 class UpdateTemplateRequest:
@@ -3832,6 +3867,11 @@ class UpdateTemplateRequest:
     windows_rdp_ssh_key_id: Optional[str] = None
     """
     New IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use.
+    """
+
+    cdrom_option: Optional[ServerCDROMOption] = ServerCDROMOption.UNKNOWN_CDROM_OPTION
+    """
+    The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
     """
 
 
