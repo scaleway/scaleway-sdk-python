@@ -34,6 +34,7 @@ class ProductCategory(str, Enum, metaclass=StrEnumMeta):
     SERVERLESS_FUNCTIONS = "serverless_functions"
     SERVERLESS_CONTAINERS = "serverless_containers"
     SERVERLESS_JOBS = "serverless_jobs"
+    FILE_STORAGE = "file_storage"
 
     def __str__(self) -> str:
         return str(self.value)
