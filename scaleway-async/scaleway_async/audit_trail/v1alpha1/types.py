@@ -339,6 +339,7 @@ class ResourceType(str, Enum, metaclass=StrEnumMeta):
     SERVERLESS_JOBS_SECRET = "serverless_jobs_secret"
     SERVERLESS_JOBS_TRIGGER = "serverless_jobs_trigger"
     KAFKA_CLUSTER = "kafka_cluster"
+    ACCOUNT_FOLDER = "account_folder"
 
     def __str__(self) -> str:
         return str(self.value)
@@ -413,6 +414,11 @@ class AccountContractSignatureInfo:
     signed_at: Optional[datetime] = None
     expires_at: Optional[datetime] = None
     contract: Optional[AccountContractSignatureInfoAccountContractInfo] = None
+
+
+@dataclass
+class AccountFolderInfo:
+    pass
 
 
 @dataclass
@@ -935,6 +941,8 @@ class Resource:
     serverless_jobs_trigger_info: Optional[ServerlessJobsTriggerInfo] = None
 
     kafka_cluster_info: Optional[KafkaClusterInfo] = None
+
+    account_folder_info: Optional[AccountFolderInfo] = None
 
     wofl_workflow_definition_info: Optional[WoflWorkflowDefinitionInfo] = None
 
