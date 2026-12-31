@@ -36,7 +36,7 @@ pyrefly = ">=1.5.0,<2.0.0"
 pytest-cov = ">=6.3,<8.0"
 
 [build-system]
-requires = ["poetry-core"]
+requires = ["poetry-core==2.5.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.ruff.lint]
