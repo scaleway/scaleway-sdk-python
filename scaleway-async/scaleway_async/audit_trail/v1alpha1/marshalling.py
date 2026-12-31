@@ -33,6 +33,7 @@ from .types import (
     EnableCustomAlertRulesResponse,
     AccountContractSignatureInfoAccountContractInfo,
     AccountContractSignatureInfo,
+    AccountFolderInfo,
     AccountOrganizationInfo,
     AccountProjectInfo,
     AccountUserInfo,
@@ -566,6 +567,17 @@ def unmarshal_AccountContractSignatureInfo(data: Any) -> AccountContractSignatur
         args["contract"] = None
 
     return AccountContractSignatureInfo(**args)
+
+
+def unmarshal_AccountFolderInfo(data: Any) -> AccountFolderInfo:
+    if not isinstance(data, dict):
+        raise TypeError(
+            "Unmarshalling the type 'AccountFolderInfo' failed as data isn't a dictionary."
+        )
+
+    args: dict[str, Any] = {}
+
+    return AccountFolderInfo(**args)
 
 
 def unmarshal_AccountOrganizationInfo(data: Any) -> AccountOrganizationInfo:
@@ -2407,6 +2419,12 @@ def unmarshal_Resource(data: Any) -> Resource:
         args["kafka_cluster_info"] = unmarshal_KafkaClusterInfo(field)
     else:
         args["kafka_cluster_info"] = None
+
+    field = data.get("account_folder_info", None)
+    if field is not None:
+        args["account_folder_info"] = unmarshal_AccountFolderInfo(field)
+    else:
+        args["account_folder_info"] = None
 
     field = data.get("wofl_workflow_definition_info", None)
     if field is not None:

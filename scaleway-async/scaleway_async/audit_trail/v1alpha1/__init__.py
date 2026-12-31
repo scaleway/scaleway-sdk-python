@@ -29,6 +29,7 @@ from .types import ServerlessJobsTriggerInfoSourceType
 from .types import SystemEventKind
 from .types import AccountContractSignatureInfoAccountContractInfo
 from .types import AccountContractSignatureInfo
+from .types import AccountFolderInfo
 from .types import AccountOrganizationInfo
 from .types import AccountProjectInfo
 from .types import AccountUserInfo
@@ -186,6 +187,7 @@ __all__ = [
     "SystemEventKind",
     "AccountContractSignatureInfoAccountContractInfo",
     "AccountContractSignatureInfo",
+    "AccountFolderInfo",
     "AccountOrganizationInfo",
     "AccountProjectInfo",
     "AccountUserInfo",
